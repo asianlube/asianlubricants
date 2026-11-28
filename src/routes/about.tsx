@@ -1,0 +1,57 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useSuspenseQuery } from "@tanstack/react-query";
+import { PageHero } from "@/components/site/PageHero";
+import { milestonesQuery, statsQuery } from "@/lib/catalog";
+import warehouse from "@/assets/warehouse.jpg";
+
+export const Route = createFileRoute("/about")({
+  head: () => ({
+    meta: [
+      { title: "About Asian Lubricants Company — ENOL Lubricants" },
+      { name: "description", content: "Nepal-based manufacturer of ENOL automotive and industrial lubricants since 2015." },
+      { property: "og:title", content: "About Asian Lubricants Company — ENOL Lubricants" },
+      { property: "og:description", content: "Nepal-based manufacturer of ENOL automotive and industrial lubricants since 2015." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
+  loader: ({ context }) => Promise.all([context.queryClient.ensureQueryData(milestonesQuery()), context.queryClient.ensureQueryData(statsQuery())]),
+  component: About,
+});
+
+function About() {
+  const { data: ms } = useSuspenseQuery(milestonesQuery());
+  const { data: stats } = useSuspenseQuery(statsQuery());
+  return (
+    <>
+      <PageHero eyebrow="About us" title="Asian Lubricants Company" intro="Manufacturer, packager and distributor of ENOL Lubricants — Dhulabari, Jhapa, Nepal." />
+      <section className="mx-auto grid max-w-7xl gap-10 px-6 py-16 md:grid-cols-2 md:items-center">
+        <div className="space-y-4 text-muted-foreground">
+          <p>Asian Lubricants Company Pvt. Ltd. was established on 27 May 2015 (13 Jestha 2072). We blend and package automotive and industrial lubricants, manufacture grease, and distribute specialised fluids, transformer oil and bitumen.</p>
+          <p>Our flagship brand ENOL — "Innovation. We Trust." — reaches customers across Nepal through regional distributor hubs, retailers and direct institutional supply.</p>
+          <div className="grid grid-cols-3 gap-4 pt-4">
+            {stats.slice(0, 3).map((s) => (
+              <div key={s.key}><p className="font-display text-3xl font-bold text-primary">{s.value}{s.suffix}</p><p className="text-xs">{s.label}</p></div>
+            ))}
+          </div>
+        </div>
+        <img src={warehouse} alt="ENOL product warehouse" width={1280} height={864} loading="lazy" className="rounded-xl shadow-elegant" />
+      </section>
+      <section className="bg-secondary py-16">
+        <div className="mx-auto max-w-4xl px-6">
+          <h2 className="text-4xl font-bold uppercase">Milestones</h2>
+          <ol className="mt-8 border-l-2 border-accent">
+            {ms.map((m) => (
+              <li key={m.id} className="relative pb-8 pl-6">
+                <span className="absolute -left-[7px] top-1.5 h-3 w-3 rounded-full bg-accent" />
+                <p className="text-sm font-semibold text-accent">{new Date(m.milestone_date).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}</p>
+                <p className="text-lg font-semibold">{m.title}</p>
+              </li>
+            ))}
+          </ol>
+          <Link to="/investors" className="font-semibold text-primary">Investor relations →</Link>
+        </div>
+      </section>
+    </>
+  );
+}

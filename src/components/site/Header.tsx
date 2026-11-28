@@ -1,0 +1,73 @@
+import { Link } from "@tanstack/react-router";
+import { useState } from "react";
+import { Menu, X, Phone } from "lucide-react";
+import logo from "@/assets/enol-logo.jpeg";
+
+const nav = [
+  { to: "/about", label: "About" },
+  { to: "/products", label: "Products" },
+  { to: "/manufacturing", label: "Manufacturing" },
+  { to: "/dealer-network", label: "Dealer Network" },
+  { to: "/institutional", label: "Institutional" },
+  { to: "/investors", label: "Investors" },
+  { to: "/contact", label: "Contact" },
+] as const;
+
+export function Header() {
+  const [open, setOpen] = useState(false);
+  return (
+    <header className="sticky top-0 z-50 border-b border-border bg-card/95 backdrop-blur">
+      <div className="hidden bg-navy text-navy-foreground md:block">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-1.5 text-xs">
+          <span>Asian Lubricants Company Pvt. Ltd. · Dhulabari, Jhapa, Nepal</span>
+          <span className="flex items-center gap-4">
+            <Link to="/contact" className="hover:text-amber">Dealer Login</Link>
+            <Link to="/contact" className="hover:text-amber">Customer Login</Link>
+          </span>
+        </div>
+      </div>
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-3">
+        <Link to="/" className="flex shrink-0 items-center gap-3">
+          <img src={logo} alt="ENOL Lubricants" width={48} height={48} className="h-12 w-12 rounded-full object-contain" />
+          <span className="leading-tight">
+            <span className="block font-display text-xl font-bold tracking-wide text-primary">ENOL</span>
+            <span className="block text-[11px] uppercase tracking-[0.2em] text-muted-foreground">Lubricants</span>
+          </span>
+        </Link>
+        <nav className="hidden items-center gap-1 lg:flex">
+          {nav.map((n) => (
+            <Link
+              key={n.to}
+              to={n.to}
+              className="rounded-md px-3 py-2 text-sm font-medium text-foreground/80 transition-colors hover:text-primary"
+              activeProps={{ className: "text-primary" }}
+            >
+              {n.label}
+            </Link>
+          ))}
+        </nav>
+        <div className="flex items-center gap-2">
+          <Link
+            to="/contact"
+            search={{ type: "quotation" }}
+            className="hidden items-center gap-2 rounded-md bg-accent px-4 py-2 text-sm font-semibold text-accent-foreground shadow-elegant transition-transform hover:-translate-y-0.5 sm:inline-flex"
+          >
+            <Phone className="h-4 w-4" /> Get a Quote
+          </Link>
+          <button aria-label="Menu" className="rounded-md p-2 lg:hidden" onClick={() => setOpen(!open)}>
+            {open ? <X /> : <Menu />}
+          </button>
+        </div>
+      </div>
+      {open && (
+        <nav className="border-t border-border bg-card px-6 py-3 lg:hidden">
+          {nav.map((n) => (
+            <Link key={n.to} to={n.to} onClick={() => setOpen(false)} className="block py-2 font-medium">
+              {n.label}
+            </Link>
+          ))}
+        </nav>
+      )}
+    </header>
+  );
+}

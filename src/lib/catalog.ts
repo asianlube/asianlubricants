@@ -1,0 +1,83 @@
+import { queryOptions } from "@tanstack/react-query";
+import { supabase } from "@/integrations/supabase/client";
+
+export const categoriesQuery = () =>
+  queryOptions({
+    queryKey: ["categories"],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("product_categories")
+        .select("id, slug, name, description, pack_range, is_primary, sort_order")
+        .order("sort_order");
+      if (error) throw error;
+      return data;
+    },
+  });
+
+export const productsQuery = () =>
+  queryOptions({
+    queryKey: ["products"],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("products")
+        .select(
+          "id, slug, sku, name, brand, description, pack_sizes, is_featured, availability, viscosity_grade, api_classification, image_url, category:product_categories(slug, name)",
+        )
+        .order("name");
+      if (error) throw error;
+      return data;
+    },
+  });
+
+export const productQuery = (slug: string) =>
+  queryOptions({
+    queryKey: ["product", slug],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("products")
+        .select("*, category:product_categories(id, slug, name, pack_range)")
+        .eq("slug", slug)
+        .maybeSingle();
+      if (error) throw error;
+      return data;
+    },
+  });
+
+export const distributorsQuery = () =>
+  queryOptions({
+    queryKey: ["distributors"],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("distributors")
+        .select("id, name, city, region, address, phone, latitude, longitude")
+        .order("city");
+      if (error) throw error;
+      return data;
+    },
+  });
+
+export const statsQuery = () =>
+  queryOptions({
+    queryKey: ["site_stats"],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("site_stats")
+        .select("key, label, value, suffix")
+        .order("sort_order");
+      if (error) throw error;
+      return data;
+    },
+  });
+
+export const milestonesQuery = () =>
+  queryOptions({
+    queryKey: ["milestones"],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("corporate_milestones")
+        .select("id, title, milestone_date, description")
+        .order("milestone_date");
+      if (error) throw error;
+      return data;
+    },
+  });
