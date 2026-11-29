@@ -14,6 +14,39 @@ export type Database = {
   }
   public: {
     Tables: {
+      audit_logs: {
+        Row: {
+          action: string
+          actor_id: string | null
+          created_at: string
+          id: string
+          new_data: Json | null
+          old_data: Json | null
+          record_id: string | null
+          table_name: string
+        }
+        Insert: {
+          action: string
+          actor_id?: string | null
+          created_at?: string
+          id?: string
+          new_data?: Json | null
+          old_data?: Json | null
+          record_id?: string | null
+          table_name: string
+        }
+        Update: {
+          action?: string
+          actor_id?: string | null
+          created_at?: string
+          id?: string
+          new_data?: Json | null
+          old_data?: Json | null
+          record_id?: string | null
+          table_name?: string
+        }
+        Relationships: []
+      }
       corporate_milestones: {
         Row: {
           created_at: string
@@ -240,6 +273,7 @@ export type Database = {
           created_at: string
           deleted_at: string | null
           description: string | null
+          gallery: string[]
           id: string
           image_url: string | null
           is_featured: boolean
@@ -261,6 +295,7 @@ export type Database = {
           created_at?: string
           deleted_at?: string | null
           description?: string | null
+          gallery?: string[]
           id?: string
           image_url?: string | null
           is_featured?: boolean
@@ -282,6 +317,7 @@ export type Database = {
           created_at?: string
           deleted_at?: string | null
           description?: string | null
+          gallery?: string[]
           id?: string
           image_url?: string | null
           is_featured?: boolean
@@ -304,6 +340,33 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      profiles: {
+        Row: {
+          created_at: string
+          email: string | null
+          full_name: string | null
+          id: string
+          phone: string | null
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          email?: string | null
+          full_name?: string | null
+          id: string
+          phone?: string | null
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          email?: string | null
+          full_name?: string | null
+          id?: string
+          phone?: string | null
+          updated_at?: string
+        }
+        Relationships: []
       }
       site_stats: {
         Row: {
@@ -364,7 +427,9 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      admin_exists: { Args: never; Returns: boolean }
       can_manage_content: { Args: { _user_id: string }; Returns: boolean }
+      claim_first_admin: { Args: never; Returns: boolean }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
