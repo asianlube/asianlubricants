@@ -6,7 +6,7 @@ import { PageHero } from "@/components/site/PageHero";
 import { Input } from "@/components/ui/input";
 
 export const Route = createFileRoute("/products/")({
-  validateSearch: (s: Record<string, unknown>): { category?: string; q?: string } => ({
+  validateSearch: (s: Record<string, unknown>): { category?: string | undefined; q?: string | undefined } => ({
     ...(typeof s["category"] === "string" ? { category: s["category"] } : {}),
     ...(typeof s["q"] === "string" ? { q: s["q"] } : {}),
   }),

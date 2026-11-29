@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Public reads use the browser Supabase client via queryOptions in src/lib/catalog.ts; why: anon RLS policies scope public data.
+- Prices live in product_prices (versioned, staff/dealer-only); products table holds only public info. Why: keep dealer pricing confidential.
+- Roles in user_roles with has_role/is_staff/can_manage_content helpers; why: avoid privilege escalation.
+- Shared header/footer live in __root.tsx; brand colours are tokens (primary blue, accent red, navy, amber) in styles.css.
