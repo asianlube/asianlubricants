@@ -1,0 +1,17 @@
+CREATE OR REPLACE FUNCTION public.claim_first_admin() RETURNS boolean LANGUAGE sql SECURITY DEFINER SET search_path = public AS $$ SELECT false $$;
+REVOKE ALL ON FUNCTION public.claim_first_admin() FROM public, anon, authenticated;
+CREATE TABLE public.website_pages (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), slug text NOT NULL UNIQUE, title text NOT NULL, body text NOT NULL DEFAULT '', is_published boolean NOT NULL DEFAULT false, created_at timestamptz NOT NULL DEFAULT now(), updated_at timestamptz NOT NULL DEFAULT now());
+GRANT SELECT ON public.website_pages TO anon, authenticated;
+GRANT INSERT, UPDATE, DELETE ON public.website_pages TO authenticated;
+GRANT ALL ON public.website_pages TO service_role;
+ALTER TABLE public.website_pages ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Public published website text" ON public.website_pages FOR SELECT TO anon USING (is_published);
+CREATE POLICY "Content readers" ON public.website_pages FOR SELECT TO authenticated USING (is_published OR (select public.can_manage_content((select auth.uid()))));
+CREATE POLICY "Content insert" ON public.website_pages FOR INSERT TO authenticated WITH CHECK ((select public.can_manage_content((select auth.uid()))));
+CREATE POLICY "Content update" ON public.website_pages FOR UPDATE TO authenticated USING ((select public.can_manage_content((select auth.uid())))) WITH CHECK ((select public.can_manage_content((select auth.uid()))));
+CREATE POLICY "Content delete" ON public.website_pages FOR DELETE TO authenticated USING ((select public.can_manage_content((select auth.uid()))));
+CREATE TRIGGER website_updated BEFORE UPDATE ON public.website_pages FOR EACH ROW EXECUTE FUNCTION public.touch_updated_at();
+CREATE TRIGGER audit_website AFTER INSERT OR UPDATE OR DELETE ON public.website_pages FOR EACH ROW EXECUTE FUNCTION public.audit_trigger();
+CREATE TRIGGER audit_enquiries AFTER UPDATE ON public.enquiries FOR EACH ROW EXECUTE FUNCTION public.audit_trigger();
+CREATE TRIGGER audit_categories AFTER INSERT OR UPDATE OR DELETE ON public.product_categories FOR EACH ROW EXECUTE FUNCTION public.audit_trigger();
+INSERT INTO public.website_pages (slug,title,body,is_published) VALUES ('home-introduction','Nepal''s own lubricant manufacturer','Established on 27 May 2015 (13 Jestha 2072), Asian Lubricants Company Pvt. Ltd. manufactures, packages and distributes automotive and industrial lubricants under the ENOL brand. From our company-owned plant in Dhulabari, Jhapa, we supply workshops, retailers, fleets and industries through a nationwide distributor network.',true);

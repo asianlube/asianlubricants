@@ -15,6 +15,13 @@
       "when": 1795914341809,
       "tag": "0001_phase1b_admin_profiles_media",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796035315588,
+      "tag": "0002_secure_admin_access_and_cms",
+      "breakpoints": true
     }
   ]
 }

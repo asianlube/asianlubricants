@@ -1,6 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { Menu, X, Phone } from "lucide-react";
+import { useSession } from "@/components/auth/SessionProvider";
+import { Button } from "@/components/ui/button";
 import logo from "@/assets/enol-logo.jpeg";
 
 const nav = [
@@ -14,6 +16,7 @@ const nav = [
 ] as const;
 
 export function Header() {
+  const {user,signOut}=useSession();
   const [open, setOpen] = useState(false);
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-card/95 backdrop-blur">
@@ -21,8 +24,7 @@ export function Header() {
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-1.5 text-xs">
           <span>Asian Lubricants Company Pvt. Ltd. · Dhulabari, Jhapa, Nepal</span>
           <span className="flex items-center gap-4">
-            <Link to="/contact" className="hover:text-amber">Dealer Login</Link>
-            <Link to="/contact" className="hover:text-amber">Customer Login</Link>
+            {user ? <><Link to="/account" className="hover:text-amber">My account</Link><Button variant="link" className="h-auto p-0 text-navy-foreground" onClick={signOut}>Sign out</Button></> : <><Link to="/auth" className="hover:text-amber">Dealer Login</Link><Link to="/auth" className="hover:text-amber">Customer Login</Link><Link to="/auth" className="hover:text-amber">Staff Login</Link></>}
           </span>
         </div>
       </div>
@@ -54,9 +56,9 @@ export function Header() {
           >
             <Phone className="h-4 w-4" /> Get a Quote
           </Link>
-          <button aria-label="Menu" className="rounded-md p-2 lg:hidden" onClick={() => setOpen(!open)}>
+          <Button variant="ghost" size="icon" aria-label="Menu" className="lg:hidden" onClick={() => setOpen(!open)}>
             {open ? <X /> : <Menu />}
-          </button>
+          </Button>
         </div>
       </div>
       {open && (
@@ -66,6 +68,7 @@ export function Header() {
               {n.label}
             </Link>
           ))}
+          <Link to={user ? "/account" : "/auth"} onClick={()=>setOpen(false)} className="block py-2 font-medium text-primary">{user ? "My account" : "Sign in"}</Link>
         </nav>
       )}
     </header>

@@ -7,3 +7,5 @@
 - [ ] Phase 5: invoices, payments, receivables, logistics
 - [ ] Phase 6: investor portal, analytics, exports
 - Waiting on user: real phone, email, social links
+- [ ] Place six uploaded product photographs/posters in catalogue, product galleries and homepage
+- [ ] Secure first Super Admin provisioning (waiting for company email)

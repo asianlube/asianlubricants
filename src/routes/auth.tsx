@@ -1,0 +1,27 @@
+import { createFileRoute, useNavigate } from '@tanstack/react-router';
+import { useState,useEffect } from 'react';
+import { LogIn, ShieldCheck } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { supabase } from '@/integrations/supabase/client';
+import { lovable } from '@/integrations/lovable';
+import { LovableMark } from '@lovable.dev/cloud-auth-js/react';
+import { useSession } from '@/components/auth/SessionProvider';
+import { pageMeta } from '@/lib/metadata';
+export const Route=createFileRoute('/auth')({head:()=>pageMeta('Sign in','Secure access to your ENOL account and company workspace.'),component:AuthPage});
+function AuthPage(){
+ const [mode,setMode]=useState<'signin'|'signup'|'forgot'>('signin');const [busy,setBusy]=useState(false);const [message,setMessage]=useState('');const [error,setError]=useState('');
+ const {user}=useSession();const navigate=useNavigate();
+ useEffect(()=>{if(user)void navigate({to:'/account',replace:true})},[user,navigate]);
+ async function submit(e:React.FormEvent<HTMLFormElement>){
+ e.preventDefault();setBusy(true);setError('');setMessage('');const d=new FormData(e.currentTarget);const email=String(d.get('email')??'');const password=String(d.get('password')??'');
+ try{
+ if(mode==='forgot'){const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:`${window.location.origin}/reset-password`});if(error)throw error;setMessage('Check your email for a password reset link.');}
+ else if(mode==='signup'){const {error}=await supabase.auth.signUp({email,password,options:{emailRedirectTo:window.location.origin,data:{full_name:String(d.get('full_name')??'')}}});if(error)throw error;setMessage('Check your email to confirm your account before signing in.');}
+ else{const {error}=await supabase.auth.signInWithPassword({email,password});if(error)throw error;await navigate({to:'/account'});}
+ }catch(err){setError(err instanceof Error?err.message:'Please try again.')}finally{setBusy(false)}
+ }
+ async function social(provider:'google'|'lovable'){setError('');setBusy(true);const result=await lovable.auth.signInWithOAuth(provider,{redirect_uri:`${window.location.origin}/auth`});if(result.error)setError(result.error.message);if(!result.redirected && !result.error)await navigate({to:'/account'});setBusy(false);}
+ return <section className="mx-auto grid max-w-5xl gap-12 px-6 py-16 md:grid-cols-2 md:items-center"><div><p className="text-sm font-semibold uppercase text-accent">ENOL workspace</p><h1 className="mt-3 text-5xl font-bold uppercase">Your business.<br/>Connected.</h1><p className="mt-5 text-muted-foreground">Asian Lubricants Company Pvt. Ltd.</p><p className="mt-8 flex items-center gap-2 text-sm text-muted-foreground"><ShieldCheck className="text-primary"/>Company access is assigned by management.</p></div><form onSubmit={submit} className="space-y-5 rounded-lg border border-border bg-card p-7 shadow-elegant"><h2 className="text-3xl font-bold">{mode==='signin'?'Welcome back':mode==='signup'?'Create an account':'Reset your password'}</h2>{mode==='signup'&&<div className="space-y-2"><Label htmlFor="name">Full name</Label><Input id="name" name="full_name" required maxLength={120}/></div>}<div className="space-y-2"><Label htmlFor="email">Email</Label><Input id="email" name="email" type="email" autoComplete="email" required/></div>{mode!=='forgot'&&<div className="space-y-2"><Label htmlFor="password">Password</Label><Input id="password" name="password" type="password" autoComplete={mode==='signup'?'new-password':'current-password'} minLength={8} required/></div>}{error&&<p role="alert" className="text-sm text-destructive">{error}</p>}{message&&<p role="status" className="text-sm text-primary">{message}</p>}<Button className="w-full" disabled={busy} type="submit"><LogIn/>{busy?'Please wait…':mode==='signin'?'Sign in':mode==='signup'?'Create account':'Send reset link'}</Button>{mode==='signin'&&<><Button className="w-full" type="button" variant="outline" disabled={busy} onClick={()=>social('google')}><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/><path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/></svg>Continue with Google</Button><Button className="w-full" type="button" variant="outline" disabled={busy} onClick={()=>social('lovable')}><LovableMark/>Continue with Lovable</Button></>}<div className="flex flex-wrap justify-between gap-2"><Button variant="link" type="button" onClick={()=>{setMode(mode==='signup'?'signin':'signup');setMessage('');setError('')}}>{mode==='signup'?'Already have an account?':'Create an account'}</Button><Button variant="link" type="button" onClick={()=>{setMode(mode==='forgot'?'signin':'forgot');setMessage('');setError('')}}>{mode==='forgot'?'Back to sign in':'Forgot password?'}</Button></div></form></section>;
+}
