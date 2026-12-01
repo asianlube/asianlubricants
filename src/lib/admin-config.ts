@@ -26,15 +26,16 @@ export function canAccess(roleList: string[], module: Module): boolean {
  return roleList.includes('marketing_manager') && ['products','product_categories','distributors','site_stats','website_pages'].includes(module);
 }
 const text = z.string().trim().max(2000);
-const nullable = text.nullable().optional();
-const url = z.string().max(1000).refine(v=>v==='' || v.startsWith('/__l5e/assets-v1/') || /^https:\/\//.test(v),'Use a secure image URL').nullable().optional();
+const nullable = text.nullable().default(null);
+const imageUrl = z.string().max(1000).refine(v=>v==='' || v.startsWith('/__l5e/assets-v1/') || /^https:\/\//.test(v),'Use a secure image URL');
+const url = imageUrl.nullable().default(null);
 const arr = z.array(z.string().max(1000)).max(30);
-const money = z.coerce.number().min(0).max(999999999).nullable().optional();
+const money = z.coerce.number().min(0).max(999999999).nullable().default(null);
 export const schemas = {
- products:z.object({name:text.min(2),sku:text.min(1),slug:z.string().regex(/^[a-z0-9-]+$/),category_id:z.string().uuid(),description:nullable,pack_sizes:arr,image_url:url,gallery:z.array(url.unwrap().unwrap()).max(10),viscosity_grade:nullable,api_classification:nullable,jaso_classification:nullable,standards:nullable,availability:text.default('available'),is_featured:z.boolean(),is_published:z.boolean()}),
+ products:z.object({name:text.min(2),sku:text.min(1),slug:z.string().regex(/^[a-z0-9-]+$/),category_id:z.string().uuid(),description:nullable,pack_sizes:arr,image_url:url,gallery:z.array(imageUrl).max(10),viscosity_grade:nullable,api_classification:nullable,jaso_classification:nullable,standards:nullable,availability:text.default('available'),is_featured:z.boolean(),is_published:z.boolean()}),
  product_categories:z.object({name:text.min(2),slug:z.string().regex(/^[a-z0-9-]+$/),description:nullable,pack_range:nullable,sort_order:z.coerce.number().int().min(0),is_primary:z.boolean(),is_published:z.boolean()}),
  product_prices:z.object({product_id:z.string().uuid(),pack_size:text.min(1),dealer_price:money,wholesale_price:money,retail_price:money,vat_rate:z.coerce.number().min(0).max(100),effective_from:z.string().datetime({offset:true})}),
- distributors:z.object({name:text.min(2),city:text.min(2),region:nullable,address:nullable,phone:nullable,email:z.union([z.literal(''),z.string().email()]).nullable().optional(),latitude:z.coerce.number().min(-90).max(90),longitude:z.coerce.number().min(-180).max(180),status:z.enum(['active','inactive'])}),
+ distributors:z.object({name:text.min(2),city:text.min(2),region:nullable,address:nullable,phone:nullable,email:z.union([z.literal(''),z.string().email()]).nullable().default(null),latitude:z.coerce.number().min(-90).max(90),longitude:z.coerce.number().min(-180).max(180),status:z.enum(['active','inactive'])}),
  site_stats:z.object({key:text.min(1),label:text.min(2),value:text.min(1),suffix:nullable,sort_order:z.coerce.number().int().min(0),is_published:z.boolean()}),
  enquiries:z.object({status:z.enum(['new','contacted','quoted','converted','closed'])}),
  website_pages:z.object({slug:z.string().regex(/^[a-z0-9-]+$/),title:text.min(2),body:z.string().max(20000),is_published:z.boolean()}),

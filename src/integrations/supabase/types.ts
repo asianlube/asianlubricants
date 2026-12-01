@@ -14,6 +14,24 @@ export type Database = {
   }
   public: {
     Tables: {
+      admin_bootstrap: {
+        Row: {
+          consumed_at: string | null
+          email: string
+          id: string
+        }
+        Insert: {
+          consumed_at?: string | null
+          email: string
+          id?: string
+        }
+        Update: {
+          consumed_at?: string | null
+          email?: string
+          id?: string
+        }
+        Relationships: []
+      }
       audit_logs: {
         Row: {
           action: string
@@ -457,6 +475,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      activate_approved_admin: { Args: never; Returns: boolean }
       admin_exists: { Args: never; Returns: boolean }
       can_manage_content: { Args: { _user_id: string }; Returns: boolean }
       claim_first_admin: { Args: never; Returns: boolean }

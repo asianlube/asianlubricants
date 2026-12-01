@@ -9,3 +9,5 @@
 - Waiting on user: real phone, email, social links
 - [ ] Place six uploaded product photographs/posters in catalogue, product galleries and homepage
 - [ ] Secure first Super Admin provisioning (waiting for company email)
+- [ ] Assign initial Super Admin to the approved email after verified sign-in
+- [ ] Review investor deck; incorporate company photos, segments and relevant information; keep financial claims unpublished
