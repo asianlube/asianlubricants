@@ -27,8 +27,8 @@ export function Footer() {
           <p className="font-display text-lg font-semibold uppercase tracking-wider">Contact</p>
           <ul className="mt-4 space-y-3 text-sm text-navy-foreground/75">
             <li className="flex gap-2"><MapPin className="h-4 w-4 shrink-0 text-amber" /> Dhulabari, Jhapa, Koshi Province, Nepal</li>
-            <li className="flex gap-2"><Phone className="h-4 w-4 shrink-0 text-amber" /> +977-XXX-XXXXXXX</li>
-            <li className="flex gap-2"><Mail className="h-4 w-4 shrink-0 text-amber" /> info@example.com</li>
+            <li className="flex gap-2"><Phone className="h-4 w-4 shrink-0 text-amber" /> +977 9842431779 | 01 4516555</li>
+            <li className="flex gap-2"><Mail className="h-4 w-4 shrink-0 text-amber" /> Contact our administrative team</li>
           </ul>
         </div>
       </div>

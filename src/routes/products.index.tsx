@@ -60,7 +60,7 @@ function Products() {
           {list.map((p) => (
             <Link key={p.id} to="/products/$slug" params={{ slug: p.slug }} className="group flex flex-col rounded-xl border border-border bg-card p-5 transition-all hover:-translate-y-1 hover:border-primary hover:shadow-elegant">
               <div className="flex aspect-[4/3] items-center justify-center rounded-lg bg-brand">
-                {p.image_url ? <img src={p.image_url} alt={p.name} loading="lazy" className="h-full w-full rounded-lg object-cover" /> : <span className="font-display text-3xl font-bold uppercase text-primary-foreground/90">{p.name}</span>}
+                {p.image_url ? <img src={p.image_url} alt={p.name} loading="lazy" className="h-full w-full rounded-lg bg-card object-contain p-3" /> : <span className="font-display text-3xl font-bold uppercase text-primary-foreground/90">{p.name}</span>}
               </div>
               <p className="mt-4 text-xs font-semibold uppercase tracking-wider text-accent">{p.category?.name}</p>
               <h3 className="text-xl font-bold uppercase">{p.name}</h3>

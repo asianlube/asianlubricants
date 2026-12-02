@@ -1,3 +1,5 @@
+import { useSuspenseQuery } from "@tanstack/react-query";
+import { websiteQuery } from "@/lib/catalog";
 import { createFileRoute } from "@tanstack/react-router";
 import { Zap, Mountain, Hammer, HardHat, Truck, Building2, Cog, Route as RouteIcon, Landmark } from "lucide-react";
 import { PageHero } from "@/components/site/PageHero";
@@ -14,6 +16,7 @@ export const Route = createFileRoute("/institutional")({
       { name: "twitter:card", content: "summary" },
     ],
   }),
+  loader:({context})=>context.queryClient.ensureQueryData(websiteQuery()),
   component: Institutional,
 });
 
@@ -30,6 +33,7 @@ const sectors = [
 ];
 
 function Institutional() {
+  const {data:pages}=useSuspenseQuery(websiteQuery());
   return (
     <>
       <PageHero eyebrow="Institutional solutions" title="Bulk & contract supply" intro="Quotation-based supply, contract pricing and recurring delivery for organisations across Nepal." />
@@ -42,6 +46,7 @@ function Institutional() {
           </div>
         ))}
       </section>
+      <section className="mx-auto max-w-7xl px-6 pb-16">{pages.filter(p=>p.slug.startsWith('institutional-')).map(p=><div key={p.slug} className="border-t border-border py-8"><h2 className="text-3xl font-bold">{p.title}</h2><p className="mt-3 max-w-4xl text-muted-foreground">{p.body}</p></div>)}</section>
       <section className="mx-auto max-w-3xl px-6 pb-20">
         <h2 className="mb-4 text-3xl font-bold uppercase">Request a bulk quotation</h2>
         <EnquiryForm defaultType="institutional" />

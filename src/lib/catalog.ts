@@ -81,3 +81,5 @@ export const milestonesQuery = () =>
       return data;
     },
   });
+
+export const websiteQuery = () => queryOptions({queryKey:['website-content'],queryFn:async()=>{const {data,error}=await supabase.from('website_pages').select('slug,title,body').eq('is_published',true);if(error)throw error;return data;}});

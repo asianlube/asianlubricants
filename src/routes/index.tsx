@@ -1,11 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { ArrowRight, Droplets, FlaskConical, Package, Warehouse, Factory, TrendingUp, Zap, Mountain, Hammer, HardHat, Truck, Building2, Landmark, Route as RouteIcon, Cog } from "lucide-react";
-import { categoriesQuery, distributorsQuery, productsQuery, statsQuery } from "@/lib/catalog";
+import { categoriesQuery, distributorsQuery, productsQuery, statsQuery, websiteQuery } from "@/lib/catalog";
 import { NepalMap } from "@/components/site/NepalMap";
 import { EnquiryForm } from "@/components/site/EnquiryForm";
 import hero from "@/assets/hero-plant.jpg";
-import warehouse from "@/assets/warehouse.jpg";
+import facility from "@/assets/company-facility.jpg.asset.json";
+import production from "@/assets/city-max-production.jpg.asset.json";
 import lab from "@/assets/quality-lab.jpg";
 
 export const Route = createFileRoute("/")({
@@ -25,6 +26,7 @@ export const Route = createFileRoute("/")({
       context.queryClient.ensureQueryData(categoriesQuery()),
       context.queryClient.ensureQueryData(distributorsQuery()),
       context.queryClient.ensureQueryData(productsQuery()),
+      context.queryClient.ensureQueryData(websiteQuery()),
     ]),
   component: Home,
 });
@@ -49,8 +51,10 @@ function Home() {
   const { data: cats } = useSuspenseQuery(categoriesQuery());
   const { data: dists } = useSuspenseQuery(distributorsQuery());
   const { data: products } = useSuspenseQuery(productsQuery());
+  const {data:pages}=useSuspenseQuery(websiteQuery());
+  const intro=pages.find(p=>p.slug==='home-introduction');
   const primary = cats.filter((c) => c.is_primary);
-  const featured = products.filter((p) => p.is_featured).slice(0, 6);
+  const featured = products.filter((p) => p.image_url).slice(0, 6);
 
   return (
     <>
@@ -88,13 +92,13 @@ function Home() {
       <section className="mx-auto grid max-w-7xl gap-10 px-6 py-20 md:grid-cols-2 md:items-center">
         <div>
           <p className="text-sm font-semibold uppercase tracking-[0.25em] text-accent">Who we are</p>
-          <h2 className="mt-2 text-4xl font-bold uppercase">Nepal's own lubricant manufacturer</h2>
+          <h2 className="mt-2 text-4xl font-bold uppercase">{intro?.title??"Nepal's own lubricant manufacturer"}</h2>
           <p className="mt-4 text-muted-foreground">
-            Established on 27 May 2015 (13 Jestha 2072), Asian Lubricants Company Pvt. Ltd. manufactures, packages and distributes automotive and industrial lubricants under the ENOL brand. From our company-owned plant in Dhulabari, Jhapa, we supply workshops, retailers, fleets and industries through a nationwide distributor network.
+            {intro?.body}
           </p>
           <Link to="/about" className="mt-6 inline-flex items-center gap-2 font-semibold text-primary">Our story <ArrowRight className="h-4 w-4" /></Link>
         </div>
-        <img src={warehouse} alt="ENOL warehouse with drums and jerrycans" width={1280} height={864} loading="lazy" className="rounded-xl shadow-elegant" />
+        <img src={facility.url} alt="Asian Lubricants Company facility in Dhulabari, Jhapa" width={1280} height={864} loading="lazy" className="rounded-xl shadow-elegant" />
       </section>
 
       <section className="bg-secondary py-20">
@@ -117,13 +121,17 @@ function Home() {
             ))}
           </div>
           {featured.length > 0 && (
-            <div className="mt-10 flex flex-wrap gap-2">
-              <span className="text-sm font-semibold text-muted-foreground">Featured:</span>
+            <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {featured.map((p) => (
-                <Link key={p.id} to="/products/$slug" params={{ slug: p.slug }} className="rounded-full border border-border bg-card px-3 py-1 text-sm hover:border-primary">{p.name}</Link>
+                <Link key={p.id} to="/products/$slug" params={{slug:p.slug}} className="rounded-lg border border-border bg-card p-5">
+                  <img src={p.image_url??''} alt={p.name} width={400} height={400} loading="lazy" className="h-64 w-full object-contain"/>
+                  <h3 className="mt-4 text-2xl font-bold">{p.name}</h3><p className="text-sm text-muted-foreground">{p.category?.name}</p>
+                </Link>
               ))}
             </div>
           )}
+          <img src={production.url} alt="ENOL City Max packaging line" width={1200} height={600} loading="lazy" className="mt-10 max-h-96 w-full rounded-lg object-cover"/>
+
         </div>
       </section>
 

@@ -1,8 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { PageHero } from "@/components/site/PageHero";
-import { milestonesQuery, statsQuery } from "@/lib/catalog";
-import warehouse from "@/assets/warehouse.jpg";
+import { milestonesQuery, statsQuery, websiteQuery } from "@/lib/catalog";
+import facility from "@/assets/company-facility.jpg.asset.json";
+import chairman from "@/assets/hari-koirala.jpg.asset.json";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -15,12 +16,14 @@ export const Route = createFileRoute("/about")({
       { name: "twitter:card", content: "summary" },
     ],
   }),
-  loader: ({ context }) => Promise.all([context.queryClient.ensureQueryData(milestonesQuery()), context.queryClient.ensureQueryData(statsQuery())]),
+  loader: ({ context }) => Promise.all([context.queryClient.ensureQueryData(milestonesQuery()), context.queryClient.ensureQueryData(statsQuery()),context.queryClient.ensureQueryData(websiteQuery())]),
   component: About,
 });
 
 function About() {
   const { data: ms } = useSuspenseQuery(milestonesQuery());
+  const {data:pages}=useSuspenseQuery(websiteQuery());
+  const leader=pages.find(p=>p.slug==='about-leadership');
   const { data: stats } = useSuspenseQuery(statsQuery());
   return (
     <>
@@ -35,8 +38,9 @@ function About() {
             ))}
           </div>
         </div>
-        <img src={warehouse} alt="ENOL product warehouse" width={1280} height={864} loading="lazy" className="rounded-xl shadow-elegant" />
+        <img src={facility.url} alt="Asian Lubricants Company gate in Dhulabari" width={1280} height={864} loading="lazy" className="rounded-xl shadow-elegant" />
       </section>
+      {leader&&<section className="mx-auto grid max-w-5xl gap-8 px-6 pb-16 md:grid-cols-[240px_1fr] md:items-center"><img src={chairman.url} alt="Hari Prasad Koirala, Chairman" width={300} height={300} loading="lazy" className="w-60 rounded-lg object-contain"/><div><p className="text-sm uppercase text-accent">Leadership</p><h2 className="text-4xl font-bold">{leader.title}</h2><p className="mt-4 text-muted-foreground">{leader.body}</p></div></section>}
       <section className="bg-secondary py-16">
         <div className="mx-auto max-w-4xl px-6">
           <h2 className="text-4xl font-bold uppercase">Milestones</h2>

@@ -2,9 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { CheckCircle2 } from "lucide-react";
 import { PageHero } from "@/components/site/PageHero";
-import { statsQuery } from "@/lib/catalog";
+import { statsQuery, websiteQuery } from "@/lib/catalog";
 import lab from "@/assets/quality-lab.jpg";
-import hero from "@/assets/hero-plant.jpg";
+import production from "@/assets/city-max-production.jpg.asset.json";
 
 export const Route = createFileRoute("/manufacturing")({
   head: () => ({
@@ -17,7 +17,7 @@ export const Route = createFileRoute("/manufacturing")({
       { name: "twitter:card", content: "summary" },
     ],
   }),
-  loader: ({ context }) => context.queryClient.ensureQueryData(statsQuery()),
+  loader: ({ context }) => Promise.all([context.queryClient.ensureQueryData(statsQuery()),context.queryClient.ensureQueryData(websiteQuery())]),
   component: Manufacturing,
 });
 
@@ -25,6 +25,8 @@ const steps = ["Production order & recipe check", "Raw materials reserved", "Ble
 
 function Manufacturing() {
   const { data: stats } = useSuspenseQuery(statsQuery());
+  const {data:pages}=useSuspenseQuery(websiteQuery());
+  const location=pages.find(p=>p.slug==='manufacturing-location');
   const oil = stats.find((s) => s.key === "oil_capacity");
   const grease = stats.find((s) => s.key === "grease_capacity");
   return (
@@ -41,7 +43,7 @@ function Manufacturing() {
         </div>
       </section>
       <section className="mx-auto grid max-w-7xl gap-10 px-6 pb-16 md:grid-cols-2 md:items-center">
-        <img src={hero} alt="Oil blending" width={1920} height={1088} loading="lazy" className="rounded-xl shadow-elegant" />
+        <img src={production.url} alt="City Max product packaging line" width={1920} height={1088} loading="lazy" className="rounded-xl shadow-elegant" />
         <div>
           <h2 className="text-4xl font-bold uppercase">Production workflow</h2>
           <ol className="mt-6 space-y-3">
@@ -51,6 +53,7 @@ function Manufacturing() {
           </ol>
         </div>
       </section>
+      {location&&<section className="mx-auto max-w-7xl px-6 pb-16"><h2 className="text-3xl font-bold">{location.title}</h2><p className="mt-4 max-w-4xl text-muted-foreground">{location.body}</p><a href="https://www.google.com/maps?q=26.6710,88.0946" target="_blank" rel="noreferrer" className="mt-4 inline-block text-primary underline">View facility location</a></section>}
       <section id="quality" className="bg-secondary py-16">
         <div className="mx-auto grid max-w-7xl gap-10 px-6 md:grid-cols-2 md:items-center">
           <div>

@@ -30,8 +30,8 @@ function Contact() {
       <div className="mx-auto grid max-w-7xl gap-10 px-6 py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)]">
         <div className="space-y-6">
           <div className="flex gap-3"><MapPin className="h-5 w-5 text-accent" /><div><p className="font-semibold">Head office & plant</p><p className="text-muted-foreground">Dhulabari, Jhapa, Koshi Province, Nepal</p></div></div>
-          <div className="flex gap-3"><Phone className="h-5 w-5 text-accent" /><div><p className="font-semibold">Phone</p><p className="text-muted-foreground">+977-XXX-XXXXXXX</p></div></div>
-          <div className="flex gap-3"><Mail className="h-5 w-5 text-accent" /><div><p className="font-semibold">Email</p><p className="text-muted-foreground">info@example.com</p></div></div>
+          <div className="flex gap-3"><Phone className="h-5 w-5 text-accent" /><div><p className="font-semibold">Phone</p><p className="text-muted-foreground">+977 9842431779 | 01 4516555</p></div></div>
+          <div className="flex gap-3"><Mail className="h-5 w-5 text-accent" /><div><p className="font-semibold">Email</p><p className="text-muted-foreground">Contact our administrative team</p></div></div>
           <div className="rounded-xl bg-secondary p-5 text-sm text-muted-foreground">Dealer and customer portals are coming in the next phase. Until then, use this form and our team will set up your account.</div>
         </div>
         <EnquiryForm key={t} defaultType={t} />

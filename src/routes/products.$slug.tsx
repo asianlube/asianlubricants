@@ -44,7 +44,7 @@ function ProductPage() {
       <Link to="/products" className="text-sm text-muted-foreground hover:text-primary">← All products</Link>
       <div className="mt-6 grid gap-10 lg:grid-cols-2">
         <div className="flex aspect-square items-center justify-center rounded-2xl bg-brand shadow-elegant">
-          {p.image_url ? <img src={p.image_url} alt={p.name} className="h-full w-full rounded-2xl object-cover" /> : <span className="font-display text-6xl font-bold uppercase text-primary-foreground">{p.name}</span>}
+          {p.image_url ? <img src={p.image_url} alt={p.name} className="h-full w-full rounded-lg bg-card object-contain p-4" /> : <span className="font-display text-6xl font-bold uppercase text-primary-foreground">{p.name}</span>}
         </div>
         <div>
           <p className="text-sm font-semibold uppercase tracking-wider text-accent">{p.category?.name}</p>
@@ -67,6 +67,7 @@ function ProductPage() {
           <p className="mt-3 text-xs text-muted-foreground">Technical datasheets and safety data sheets are published once verified by our quality team.</p>
         </div>
       </div>
+      {p.gallery.length>0 && <section className="mt-12"><h2 className="mb-6 text-3xl font-bold">Product gallery</h2><div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{p.gallery.map((url,i)=><img key={url} src={url} alt={`${p.name} product poster ${i+1}`} width={768} height={1152} loading="lazy" className="h-auto w-full rounded-lg border border-border object-contain"/>)}</div></section>}
       <div className="mt-16 max-w-2xl">
         <h2 className="mb-4 text-3xl font-bold uppercase">Enquire about {p.name}</h2>
         <EnquiryForm defaultType="quotation" productId={p.id} />
