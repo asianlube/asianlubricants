@@ -34,3 +34,8 @@ use the editor.
 - Prices live in product_prices (versioned, staff/dealer-only); products table holds only public info. Why: keep dealer pricing confidential.
 - Roles in user_roles with has_role/is_staff/can_manage_content helpers; why: avoid privilege escalation.
 - Shared header/footer live in __root.tsx; brand colours are tokens (primary blue, accent red, navy, amber) in styles.css.
+
+- Protected account and admin pages live under the client-only authenticated layout; all admin actions use authenticated server functions and RLS, because UI gates do not authorize data access.
+- Initial admin access uses a private single-use email reservation and verified Auth email; never allow arbitrary first-user admin claims.
+- Admin tables use allowlisted module schemas and paginated server reads; price edits append new immutable versions, and product removal archives records.
+- Uploaded and extracted media uses CDN asset pointers; public catalogue queries explicitly filter published non-deleted records even for signed-in staff.

@@ -1,13 +1,14 @@
 # Roadmap — ENOL platform
 - [x] Phase 1a: corporate website, live catalogue, distributor map, enquiry forms (database-backed)
-- [ ] Phase 1b: sign-in, super admin panel (products, prices, stats, distributors, enquiries, CMS)
+- [x] Phase 1b core: sign-in, profile, admin products/categories/prices/distributors/statistics/enquiries/roles/audit records and editable website sections
+- [ ] Phase 1b remaining: managed media/document uploads, full-page CMS, granular configurable staff permissions and account suspension
 - [ ] Phase 2: dealer & customer portals, notifications
 - [ ] Phase 3: orders, quotations, pricing versions, CRM, institutional portal
 - [ ] Phase 4: inventory, batches, production, BOM, quality, procurement
 - [ ] Phase 5: invoices, payments, receivables, logistics
 - [ ] Phase 6: investor portal, analytics, exports
-- Waiting on user: real phone, email, social links
-- [ ] Place six uploaded product photographs/posters in catalogue, product galleries and homepage
-- [ ] Secure first Super Admin provisioning (waiting for company email)
-- [ ] Assign initial Super Admin to the approved email after verified sign-in
-- [ ] Review investor deck; incorporate company photos, segments and relevant information; keep financial claims unpublished
+- Waiting on user: company email/social links; phone numbers sourced from investor deck
+- [x] Place six uploaded product photographs/posters in catalogue, product galleries and homepage
+- [x] Secure first Super Admin provisioning reserved for approved verified email
+- [ ] Owner activation: waiting for approved owner to register and verify email; access automatically activates on opening account
+- [x] Review investor deck; incorporate company photos, segments and relevant information; keep financial claims unpublished
