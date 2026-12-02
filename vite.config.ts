@@ -15,4 +15,8 @@ export default defineConfig({
     // nitro/vite builds from this
     server: { entry: "server" },
   },
+  // Deploy target: Netlify. The Lovable config defaults to Cloudflare, so we override
+  // the Nitro preset here. Nitro writes the server function to .netlify/v1/functions
+  // and the static assets to dist (see netlify.toml).
+  nitro: { preset: "netlify" },
 });

@@ -1,0 +1,7 @@
+[build]
+  command = "bun run build"
+  publish = "dist"
+
+[build.environment]
+  # Vite 8 needs a recent Node version.
+  NODE_VERSION = "22"
