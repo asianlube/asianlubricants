@@ -1,11 +1,2 @@
-export function PageHero({ eyebrow, title, intro }: { eyebrow: string; title: string; intro?: string }) {
-  return (
-    <section className="bg-brand text-primary-foreground">
-      <div className="mx-auto max-w-7xl px-6 py-16 md:py-20">
-        <p className="text-sm font-semibold uppercase tracking-[0.25em] text-amber">{eyebrow}</p>
-        <h1 className="mt-3 max-w-3xl text-4xl font-bold uppercase md:text-6xl">{title}</h1>
-        {intro && <p className="mt-4 max-w-2xl text-lg text-primary-foreground/80">{intro}</p>}
-      </div>
-    </section>
-  );
-}
+import facility from '@/assets/company-facility.jpg.asset.json';
+export function PageHero({eyebrow,title,intro,image}:{eyebrow:string;title:string;intro?:string;image?:string}){return <section className="page-cover relative isolate flex items-end overflow-hidden bg-navy text-navy-foreground"><img src={image??facility.url} alt="Asian Lubricants Company facility" className="absolute inset-0 -z-20 h-full w-full object-cover"/><div className="absolute inset-0 -z-10 bg-hero-overlay"/><div className="mx-auto w-full max-w-7xl px-6 py-12 md:py-16"><p className="text-xs font-semibold uppercase text-amber">ENOL · {eyebrow}</p><h1 className="mt-3 max-w-3xl text-4xl font-bold md:text-6xl">{title}</h1>{intro&&<p className="mt-4 max-w-2xl text-base text-navy-foreground/85 md:text-lg">{intro}</p>}</div></section>}

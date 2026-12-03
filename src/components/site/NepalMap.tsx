@@ -1,53 +1,20 @@
-import { useState } from "react";
-
-type D = { id: string; name: string; city: string; region: string | null; latitude: number; longitude: number };
-
-// Simplified Nepal outline (lon, lat)
-const outline: [number, number][] = [
-  [80.06, 28.84], [80.5, 29.7], [80.95, 30.2], [81.5, 30.4], [82.2, 30.1], [83.0, 29.5], [83.6, 29.2],
-  [84.2, 28.85], [85.1, 28.6], [85.7, 28.3], [86.4, 28.05], [87.1, 27.95], [88.1, 27.88], [88.2, 27.0],
-  [88.05, 26.4], [87.3, 26.38], [86.5, 26.55], [85.7, 26.65], [85.0, 27.0], [84.5, 27.3], [83.9, 27.35],
-  [83.3, 27.35], [82.7, 27.5], [81.9, 27.85], [81.2, 28.35], [80.5, 28.6],
-];
-const W = 800, H = 360, minLon = 79.8, maxLon = 88.4, minLat = 26.2, maxLat = 30.6;
-const px = (lon: number) => ((lon - minLon) / (maxLon - minLon)) * W;
-const py = (lat: number) => H - ((lat - minLat) / (maxLat - minLat)) * H;
-
-export function NepalMap({ distributors }: { distributors: D[] }) {
-  const [active, setActive] = useState<string | null>(distributors[0]?.id ?? null);
-  const sel = distributors.find((d) => d.id === active);
-  const path = outline.map(([lo, la], i) => `${i ? "L" : "M"}${px(lo).toFixed(1)},${py(la).toFixed(1)}`).join(" ") + "Z";
-  return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
-      <div className="rounded-xl border border-border bg-card p-4 shadow-elegant">
-        <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="img" aria-label="Map of ENOL distributor hubs in Nepal">
-          <path d={path} className="fill-secondary stroke-primary" strokeWidth={2} />
-          {distributors.map((d) => {
-            const x = px(Number(d.longitude)), y = py(Number(d.latitude));
-            const on = d.id === active;
-            return (
-              <g key={d.id} className="cursor-pointer" onClick={() => setActive(d.id)}>
-                <circle cx={x} cy={y} r={on ? 16 : 11} className="fill-accent/25" />
-                <circle cx={x} cy={y} r={on ? 8 : 6} className={on ? "fill-accent" : "fill-primary"} />
-                <text x={x} y={y - 18} textAnchor="middle" className="fill-foreground text-[13px] font-semibold">{d.city}</text>
-              </g>
-            );
-          })}
-        </svg>
-      </div>
-      <div className="space-y-2">
-        {distributors.map((d) => (
-          <button
-            key={d.id}
-            onClick={() => setActive(d.id)}
-            className={`w-full rounded-lg border p-3 text-left transition-colors ${d.id === active ? "border-accent bg-accent/5" : "border-border bg-card hover:border-primary"}`}
-          >
-            <p className="font-semibold">{d.city}</p>
-            <p className="text-sm text-muted-foreground">{d.name}{d.region ? ` · ${d.region}` : ""}</p>
-          </button>
-        ))}
-        {sel && <p className="pt-2 text-xs text-muted-foreground">Selected: {sel.name}, {sel.city}</p>}
-      </div>
-    </div>
-  );
+import { useEffect, useRef, useState } from 'react';
+import { MapPin, Navigation, Search } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+type D={id:string;name:string;city:string;region:string|null;latitude:number;longitude:number;address?:string|null;phone?:string|null};
+let loading:Promise<void>|undefined;
+function loadMap(){if(loading)return loading;loading=new Promise((resolve,reject)=>{const w=window as Window & {initEnolMap?:()=>void};if(window.google?.maps?.Map){resolve();return;}w.initEnolMap=()=>resolve();const script=document.createElement('script');script.src=`https://maps.googleapis.com/maps/api/js?key=${import.meta.env['VITE_LOVABLE_CONNECTOR_GOOGLE_MAPS_BROWSER_KEY']}&loading=async&callback=initEnolMap&channel=${import.meta.env['VITE_LOVABLE_CONNECTOR_GOOGLE_MAPS_TRACKING_ID']}&language=en&region=NP`;script.async=true;script.onerror=()=>{loading=undefined;reject(new Error('Map unavailable'));};document.head.append(script);});return loading;}
+export function NepalMap({distributors}:{distributors:D[]}){
+ const host=useRef<HTMLDivElement>(null);const map=useRef<google.maps.Map|null>(null);const [active,setActive]=useState<string|null>(null);const [q,setQ]=useState('');const [error,setError]=useState('');
+ const selected=distributors.find(d=>d.id===active);const filtered=distributors.filter(d=>`${d.name} ${d.city} ${d.region??''}`.toLowerCase().includes(q.toLowerCase()));
+ useEffect(()=>{let cancelled=false;let markers:google.maps.Marker[]=[];let info:google.maps.InfoWindow|undefined;
+ if(!import.meta.env['VITE_LOVABLE_CONNECTOR_GOOGLE_MAPS_BROWSER_KEY']){setError('Google Maps connection required');return;}
+ loadMap().then(()=>{if(cancelled||!host.current)return;const instance=new google.maps.Map(host.current,{center:{lat:28.3,lng:84.2},zoom:7,clickableIcons:false,mapTypeControl:false,streetViewControl:false,gestureHandling:'cooperative'});map.current=instance;const bounds=new google.maps.LatLngBounds();info=new google.maps.InfoWindow();
+ for(const d of distributors){if(!Number.isFinite(d.latitude)||!Number.isFinite(d.longitude))continue;const position={lat:d.latitude,lng:d.longitude};bounds.extend(position);const marker=new google.maps.Marker({map:instance,position,title:`${d.name}, ${d.city}`,label:String(markers.length+1)});marker.addListener('click',()=>{setActive(d.id);const el=document.createElement('div');const title=document.createElement('strong');title.textContent=d.name;const text=document.createElement('p');text.textContent=`${d.city}${d.address?' · '+d.address:''}`;el.append(title,text);info?.setContent(el);info?.open(instance,marker);});markers.push(marker);}if(markers.length)instance.fitBounds(bounds,40);
+ }).catch(()=>{if(!cancelled)setError('Google Maps could not load. Please reload this page.');});
+ return()=>{cancelled=true;markers.forEach(m=>m.setMap(null));info?.close();map.current=null;};
+ },[distributors]);
+ function choose(d:D){setActive(d.id);map.current?.panTo({lat:d.latitude,lng:d.longitude});map.current?.setZoom(11);}
+ return <div className="grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(260px,1fr)]"><div className="relative min-h-[440px] overflow-hidden rounded-lg border border-border bg-secondary"><div ref={host} className="h-[440px] w-full" aria-label="Google map of ENOL distributors"/>{error&&<p role="status" className="absolute inset-0 grid place-items-center bg-secondary px-6 text-center">{error}</p>}</div><div className="min-w-0"><div className="relative mb-4"><Search className="absolute left-3 top-3 h-4 w-4 text-muted-foreground"/><Input aria-label="Find a distributor" placeholder="Search city or distributor" className="pl-9" value={q} onChange={e=>setQ(e.target.value)}/></div><div className="max-h-[340px] space-y-2 overflow-y-auto">{filtered.map(d=><Button key={d.id} variant="outline" onClick={()=>choose(d)} className={`h-auto w-full justify-start gap-3 whitespace-normal px-3 py-3 text-left ${active===d.id?'border-primary bg-secondary':''}`}><MapPin className="shrink-0 text-primary"/><span className="min-w-0"><span className="block font-semibold">{d.city}</span><span className="block text-xs font-normal text-muted-foreground">{d.name}</span></span></Button>)}{!filtered.length&&<p className="p-4 text-muted-foreground">No distributors found.</p>}</div>{selected&&<div className="mt-4 border-t border-border pt-4"><p className="text-sm font-semibold">{selected.name}</p>{selected.phone&&<a href={`tel:${selected.phone}`} className="text-sm text-primary">{selected.phone}</a>}<Button asChild variant="link" className="px-0"><a href={`https://www.google.com/maps/dir/?api=1&destination=${selected.latitude},${selected.longitude}`} target="_blank" rel="noreferrer"><Navigation/>Directions</a></Button></div>}</div></div>;
 }

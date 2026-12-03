@@ -170,7 +170,7 @@
   }
   h1, h2, h3, h4 {
     font-family: var(--font-display);
-    letter-spacing: 0.01em;
+    letter-spacing: 0;
   }
 }
 
@@ -183,3 +183,26 @@
 @utility shadow-elegant {
   box-shadow: var(--shadow-elegant);
 }
+
+@theme inline {
+ --color-dashboard-purple: var(--dashboard-purple);
+ --color-dashboard-blue: var(--dashboard-blue);
+ --color-dashboard-green: var(--dashboard-green);
+ --color-dashboard-orange: var(--dashboard-orange);
+ --color-dashboard-pink: var(--dashboard-pink);
+}
+:root { --dashboard-purple: oklch(0.57 0.27 295); --dashboard-blue: oklch(0.59 0.21 258); --dashboard-green: oklch(0.69 0.16 165); --dashboard-orange: oklch(0.76 0.17 65); --dashboard-pink: oklch(0.62 0.26 355); }
+.dashboard-theme {
+ --background: oklch(0.985 0.006 230); --foreground: oklch(0.27 0.09 265); --card: oklch(1 0 0); --card-foreground: var(--foreground); --primary: var(--dashboard-purple); --primary-foreground: oklch(1 0 0); --accent: oklch(0.95 0.025 290); --accent-foreground: var(--dashboard-purple); --secondary: oklch(0.97 0.016 230); --muted: oklch(0.97 0.012 240); --muted-foreground: oklch(0.55 0.065 252); --border: oklch(0.94 0.014 230); --input: var(--border); --ring: var(--dashboard-purple);
+ background:var(--background); color:var(--foreground); font-family:var(--font-sans);
+}
+.dashboard-theme h1,.dashboard-theme h2,.dashboard-theme h3 {font-family:var(--font-sans);text-transform:none;}
+.dashboard-theme h1 {font-size:1.6rem;}
+.dashboard-panel {border:1px solid var(--border);border-radius:8px;background:var(--card);box-shadow:0 3px 14px oklch(0.6 0.1 230 / 0.04);}
+.dashboard-welcome {background:linear-gradient(100deg,var(--secondary),var(--card));}
+.dashboard-action {background:linear-gradient(110deg,var(--dashboard-purple),var(--dashboard-blue));color:var(--primary-foreground);}
+.site-kicker {font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0;color:var(--primary);}
+.site-section-title {font-size:2.5rem;font-weight:700;line-height:1.08;max-width:48rem;}
+.page-cover {min-height:330px;}
+@media(max-width:640px){.site-section-title{font-size:2rem}.page-cover{min-height:280px}}
+@media(prefers-reduced-motion:no-preference){.site-reveal{animation:site-rise .6s ease-out both}@keyframes site-rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}}
