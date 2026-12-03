@@ -1,0 +1,17 @@
+ALTER TABLE public.account_controls ADD COLUMN id uuid NOT NULL DEFAULT gen_random_uuid();
+DROP POLICY managed_insert ON public.enquiries;
+CREATE POLICY enquiry_anon_insert ON public.enquiries FOR INSERT TO anon WITH CHECK(status='new');
+CREATE POLICY enquiry_auth_insert ON public.enquiries FOR INSERT TO authenticated WITH CHECK((select public.account_active((select auth.uid()))) AND (status='new' OR (select public.can_access_module((select auth.uid()),'enquiries',true))));
+CREATE TABLE public.media_assets(id uuid PRIMARY KEY DEFAULT gen_random_uuid(), title text NOT NULL, file_path text NOT NULL UNIQUE, mime_type text NOT NULL CHECK(mime_type IN ('image/jpeg','image/png','image/webp','application/pdf')), size_bytes integer NOT NULL CHECK(size_bytes>0 AND size_bytes<=20971520), is_published boolean NOT NULL DEFAULT false, created_by uuid NOT NULL, created_at timestamptz NOT NULL DEFAULT now(), CHECK(NOT is_published OR mime_type<>'application/pdf'));
+GRANT SELECT,INSERT,UPDATE ON public.media_assets TO authenticated; GRANT SELECT ON public.media_assets TO anon; GRANT ALL ON public.media_assets TO service_role;
+ALTER TABLE public.media_assets ENABLE ROW LEVEL SECURITY;
+CREATE POLICY media_anon ON public.media_assets FOR SELECT TO anon USING(is_published AND mime_type<>'application/pdf');
+CREATE POLICY media_auth ON public.media_assets FOR SELECT TO authenticated USING((is_published AND mime_type<>'application/pdf') OR (select public.can_access_module((select auth.uid()),'media_assets',false)));
+CREATE POLICY media_insert ON public.media_assets FOR INSERT TO authenticated WITH CHECK((select public.can_access_module((select auth.uid()),'media_assets',true)) AND created_by=(select auth.uid()));
+CREATE POLICY media_update ON public.media_assets FOR UPDATE TO authenticated USING((select public.can_access_module((select auth.uid()),'media_assets',true))) WITH CHECK((select public.can_access_module((select auth.uid()),'media_assets',true)));
+CREATE TRIGGER media_audit AFTER INSERT OR UPDATE ON public.media_assets FOR EACH ROW EXECUTE FUNCTION public.audit_trigger();
+CREATE POLICY documents_read ON storage.objects FOR SELECT TO authenticated USING(bucket_id='company-documents' AND (select public.can_access_module((select auth.uid()),'media_assets',false)));
+DO $$ DECLARE t text; p record; cond text; BEGIN FOREACH t IN ARRAY ARRAY['products','product_categories','distributors','site_stats','website_pages','enquiries','product_prices'] LOOP FOR p IN SELECT policyname FROM pg_policies WHERE schemaname='public' AND tablename=t AND cmd='SELECT' AND roles=ARRAY['authenticated']::name[] LOOP EXECUTE format('DROP POLICY %I ON public.%I',p.policyname,t); END LOOP; cond=CASE t WHEN 'products' THEN '(is_published AND deleted_at IS NULL)' WHEN 'distributors' THEN 'status=''active''' WHEN 'enquiries' THEN 'false' WHEN 'product_prices' THEN 'public.has_role((select auth.uid()),''dealer'') AND public.account_active((select auth.uid()))' ELSE 'is_published' END; EXECUTE format('CREATE POLICY managed_read ON public.%I FOR SELECT TO authenticated USING ((%s) OR public.can_access_module((select auth.uid()),%L,false))',t,cond,t); END LOOP; END $$;
+CREATE INDEX media_assets_creator_idx ON public.media_assets(created_by);
+CREATE INDEX financial_reports_public_idx ON public.financial_reports(is_published,status);
+CREATE INDEX account_controls_suspended_idx ON public.account_controls(user_id) WHERE suspended;

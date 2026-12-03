@@ -12,3 +12,7 @@
 - [x] Secure first Super Admin provisioning reserved for approved verified email
 - [ ] Owner activation: waiting for approved owner to register and verify email; access automatically activates on opening account
 - [x] Review investor deck; incorporate company photos, segments and relevant information; keep financial claims unpublished
+- [ ] Current request: complete full-page CMS, secure uploads, configurable permissions and account suspension
+- [ ] Current request: redesign public pages and management dashboard from supplied references
+- [ ] Current request: review entire deck, add business segments and approval-controlled financial versions
+- [ ] Current request: live Google Maps distributor markers and verification

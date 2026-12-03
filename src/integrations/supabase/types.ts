@@ -14,6 +14,39 @@ export type Database = {
   }
   public: {
     Tables: {
+      account_controls: {
+        Row: {
+          id: string
+          reason: string | null
+          suspended: boolean
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          reason?: string | null
+          suspended?: boolean
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          id?: string
+          reason?: string | null
+          suspended?: boolean
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "account_controls_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       admin_bootstrap: {
         Row: {
           consumed_at: string | null
@@ -197,6 +230,89 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      financial_reports: {
+        Row: {
+          amount: number | null
+          approved_at: string | null
+          approved_by: string | null
+          created_at: string
+          fiscal_year: string | null
+          id: string
+          is_published: boolean
+          metric: string | null
+          notes: string | null
+          segment: string
+          source_page: number | null
+          status: string
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount?: number | null
+          approved_at?: string | null
+          approved_by?: string | null
+          created_at?: string
+          fiscal_year?: string | null
+          id?: string
+          is_published?: boolean
+          metric?: string | null
+          notes?: string | null
+          segment: string
+          source_page?: number | null
+          status?: string
+          title: string
+        }
+        Update: {
+          amount?: number | null
+          approved_at?: string | null
+          approved_by?: string | null
+          created_at?: string
+          fiscal_year?: string | null
+          id?: string
+          is_published?: boolean
+          metric?: string | null
+          notes?: string | null
+          segment?: string
+          source_page?: number | null
+          status?: string
+          title?: string
+        }
+        Relationships: []
+      }
+      media_assets: {
+        Row: {
+          created_at: string
+          created_by: string
+          file_path: string
+          id: string
+          is_published: boolean
+          mime_type: string
+          size_bytes: number
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by: string
+          file_path: string
+          id?: string
+          is_published?: boolean
+          mime_type: string
+          size_bytes: number
+          title: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string
+          file_path?: string
+          id?: string
+          is_published?: boolean
+          mime_type?: string
+          size_bytes?: number
+          title?: string
+        }
+        Relationships: []
       }
       product_categories: {
         Row: {
@@ -429,6 +545,34 @@ export type Database = {
         }
         Relationships: []
       }
+      staff_permissions: {
+        Row: {
+          can_read: boolean
+          can_write: boolean
+          created_at: string
+          id: string
+          module: string
+          role: Database["public"]["Enums"]["app_role"]
+        }
+        ComputedFields: never
+        Insert: {
+          can_read?: boolean
+          can_write?: boolean
+          created_at?: string
+          id?: string
+          module: string
+          role: Database["public"]["Enums"]["app_role"]
+        }
+        Update: {
+          can_read?: boolean
+          can_write?: boolean
+          created_at?: string
+          id?: string
+          module?: string
+          role?: Database["public"]["Enums"]["app_role"]
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           created_at: string
@@ -455,8 +599,11 @@ export type Database = {
         Row: {
           body: string
           created_at: string
+          hero_image_url: string | null
           id: string
           is_published: boolean
+          meta_description: string | null
+          page_type: string
           slug: string
           title: string
           updated_at: string
@@ -465,8 +612,11 @@ export type Database = {
         Insert: {
           body?: string
           created_at?: string
+          hero_image_url?: string | null
           id?: string
           is_published?: boolean
+          meta_description?: string | null
+          page_type?: string
           slug: string
           title: string
           updated_at?: string
@@ -474,8 +624,11 @@ export type Database = {
         Update: {
           body?: string
           created_at?: string
+          hero_image_url?: string | null
           id?: string
           is_published?: boolean
+          meta_description?: string | null
+          page_type?: string
           slug?: string
           title?: string
           updated_at?: string
@@ -487,11 +640,16 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      account_active: { Args: { _user_id: string }; Returns: boolean }
       activate_approved_admin: {
         Args: Record<PropertyKey, never>
         Returns: boolean
       }
       admin_exists: { Args: Record<PropertyKey, never>; Returns: boolean }
+      can_access_module: {
+        Args: { _module: string; _user_id: string; _write?: boolean }
+        Returns: boolean
+      }
       can_manage_content: { Args: { _user_id: string }; Returns: boolean }
       claim_first_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       has_role: {
