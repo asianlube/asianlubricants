@@ -20,6 +20,7 @@ export type Database = {
           email: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           consumed_at?: string | null
           email: string
@@ -43,6 +44,7 @@ export type Database = {
           record_id: string | null
           table_name: string
         }
+        ComputedFields: never
         Insert: {
           action: string
           actor_id?: string | null
@@ -74,6 +76,7 @@ export type Database = {
           milestone_date: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -108,6 +111,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           city: string
@@ -155,6 +159,7 @@ export type Database = {
           segment: string | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           company?: string | null
           created_at?: string
@@ -206,6 +211,7 @@ export type Database = {
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -246,6 +252,7 @@ export type Database = {
           vat_rate: number
           wholesale_price: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -305,6 +312,7 @@ export type Database = {
           updated_at: string
           viscosity_grade: string | null
         }
+        ComputedFields: never
         Insert: {
           api_classification?: string | null
           availability?: string
@@ -368,6 +376,7 @@ export type Database = {
           phone: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email?: string | null
@@ -397,6 +406,7 @@ export type Database = {
           updated_at: string
           value: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           is_published?: boolean
@@ -426,6 +436,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -450,6 +461,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           body?: string
           created_at?: string
@@ -475,10 +487,13 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      activate_approved_admin: { Args: never; Returns: boolean }
-      admin_exists: { Args: never; Returns: boolean }
+      activate_approved_admin: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
+      admin_exists: { Args: Record<PropertyKey, never>; Returns: boolean }
       can_manage_content: { Args: { _user_id: string }; Returns: boolean }
-      claim_first_admin: { Args: never; Returns: boolean }
+      claim_first_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
