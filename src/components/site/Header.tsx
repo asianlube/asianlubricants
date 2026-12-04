@@ -1,4 +1,6 @@
 import { Link } from "@tanstack/react-router";
+import { useQuery } from "@tanstack/react-query";
+import { websiteQuery } from "@/lib/catalog";
 import { useState } from "react";
 import { Menu, X, Phone } from "lucide-react";
 import { useSession } from "@/components/auth/SessionProvider";
@@ -17,6 +19,7 @@ const nav = [
 
 export function Header() {
   const {user,signOut}=useSession();
+  const {data:pages=[]}=useQuery(websiteQuery());
   const [open, setOpen] = useState(false);
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-card/95 backdrop-blur">
@@ -28,7 +31,7 @@ export function Header() {
           </span>
         </div>
       </div>
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-3">
+      <div className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-6 py-3 lg:flex lg:justify-between">
         <Link to="/" className="flex shrink-0 items-center gap-3">
           <img src={logo} alt="ENOL Lubricants" width={48} height={48} className="h-12 w-12 rounded-full object-contain" />
           <span className="leading-tight">
@@ -47,6 +50,7 @@ export function Header() {
               {n.label}
             </Link>
           ))}
+          {pages.some(p=>p.page_type==='page')&&<details className="relative"><summary className="cursor-pointer px-3 py-2 text-sm font-medium">Company</summary><div className="absolute right-0 top-10 w-56 rounded-lg border border-border bg-card p-3 shadow-elegant">{pages.filter(p=>p.page_type==='page').map(p=><Link key={p.slug} to="/company/$slug" params={{slug:p.slug}} className="block py-2 text-sm">{p.title}</Link>)}</div></details>}
         </nav>
         <div className="flex items-center gap-2">
           <Link
@@ -68,6 +72,7 @@ export function Header() {
               {n.label}
             </Link>
           ))}
+          {pages.filter(p=>p.page_type==='page').map(p=><Link key={p.slug} to="/company/$slug" params={{slug:p.slug}} onClick={()=>setOpen(false)} className="block py-2">{p.title}</Link>)}
           <Link to={user ? "/account" : "/auth"} onClick={()=>setOpen(false)} className="block py-2 font-medium text-primary">{user ? "My account" : "Sign in"}</Link>
         </nav>
       )}

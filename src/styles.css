@@ -206,3 +206,7 @@
 .page-cover {min-height:330px;}
 @media(max-width:640px){.site-section-title{font-size:2rem}.page-cover{min-height:280px}}
 @media(prefers-reduced-motion:no-preference){.site-reveal{animation:site-rise .6s ease-out both}@keyframes site-rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}}
+
+.portfolio-meter::-webkit-meter-bar{background:var(--secondary);border:0;border-radius:3px}
+.portfolio-meter::-webkit-meter-optimum-value{background:linear-gradient(90deg,var(--dashboard-blue),var(--dashboard-purple));border-radius:3px}
+.portfolio-meter::-moz-meter-bar{background:var(--dashboard-purple)}

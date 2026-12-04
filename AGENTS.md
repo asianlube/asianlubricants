@@ -39,3 +39,8 @@ use the editor.
 - Initial admin access uses a private single-use email reservation and verified Auth email; never allow arbitrary first-user admin claims.
 - Admin tables use allowlisted module schemas and paginated server reads; price edits append new immutable versions, and product removal archives records.
 - Uploaded and extracted media uses CDN asset pointers; public catalogue queries explicitly filter published non-deleted records even for signed-in staff.
+- Configurable staff access is resolved by can_access_module in both authenticated functions and RLS; explicit role overrides replace defaults so denied access cannot leak through direct calls.
+- Runtime uploads remain private with signature checks; only published non-PDF media can be served by the public image handler after an anonymous RLS read. This preserves workspace public-bucket restrictions.
+- Financial disclosures require Super Admin approval, keep source discrepancies as drafts, and retain audit versions; public reads explicitly require approved publication.
+- CMS full pages use /company/$slug and shared page-cover overrides; navigation lists only published page records so editors need no source changes.
+- Distributor maps use the Google Maps callback loader and persisted coordinates; never call Places from the browser or geocode on page view.

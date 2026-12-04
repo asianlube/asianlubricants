@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -126,16 +127,17 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const dashboard=useRouterState({select:s=>s.location.pathname.startsWith("/admin")});
 
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <SessionProvider>
-      <Header />
+      {!dashboard&&<Header />}
       <main>
         <Outlet />
       </main>
-      <Footer />
+      {!dashboard&&<Footer />}
       <Toaster />
       </SessionProvider>
     </QueryClientProvider>

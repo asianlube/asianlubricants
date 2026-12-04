@@ -16,3 +16,4 @@
 - [ ] Current request: redesign public pages and management dashboard from supplied references
 - [ ] Current request: review entire deck, add business segments and approval-controlled financial versions
 - [ ] Current request: live Google Maps distributor markers and verification
+- [ ] Correct Kathmandu distributor marker to Naxal (user confirmed)

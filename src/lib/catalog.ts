@@ -87,4 +87,5 @@ export const milestonesQuery = () =>
     },
   });
 
-export const websiteQuery = () => queryOptions({queryKey:['website-content'],queryFn:async()=>{const {data,error}=await supabase.from('website_pages').select('slug,title,body').eq('is_published',true);if(error)throw error;return data;}});
+export const websiteQuery = () => queryOptions({queryKey:['website-content'],queryFn:async()=>{const {data,error}=await supabase.from('website_pages').select('slug,title,body,hero_image_url,meta_description,page_type').eq('is_published',true);if(error)throw error;return data;}});
+export const publicFinancialQuery=()=>queryOptions({queryKey:['approved-financials'],queryFn:async()=>{const {data,error}=await supabase.from('financial_reports').select('id,title,segment,fiscal_year,amount,metric,notes,approved_at').eq('status','approved').eq('is_published',true).order('created_at');if(error)throw error;return data;}});

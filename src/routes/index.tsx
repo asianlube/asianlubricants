@@ -1,10 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { ArrowRight, Droplets, FlaskConical, Package, Warehouse, Factory, TrendingUp, Zap, Mountain, Hammer, HardHat, Truck, Building2, Landmark, Route as RouteIcon, Cog } from "lucide-react";
-import { categoriesQuery, distributorsQuery, productsQuery, statsQuery, websiteQuery } from "@/lib/catalog";
+import { categoriesQuery, distributorsQuery, productsQuery, statsQuery, websiteQuery, publicFinancialQuery } from "@/lib/catalog";
 import { NepalMap } from "@/components/site/NepalMap";
 import { EnquiryForm } from "@/components/site/EnquiryForm";
-import hero from "@/assets/hero-plant.jpg";
+import { Button } from "@/components/ui/button";
+import { FinancialSection } from "@/components/site/FinancialSection";
 import facility from "@/assets/company-facility.jpg.asset.json";
 import production from "@/assets/city-max-production.jpg.asset.json";
 import lab from "@/assets/quality-lab.jpg";
@@ -27,6 +28,7 @@ export const Route = createFileRoute("/")({
       context.queryClient.ensureQueryData(distributorsQuery()),
       context.queryClient.ensureQueryData(productsQuery()),
       context.queryClient.ensureQueryData(websiteQuery()),
+      context.queryClient.ensureQueryData(publicFinancialQuery()),
     ]),
   component: Home,
 });
@@ -52,29 +54,29 @@ function Home() {
   const { data: dists } = useSuspenseQuery(distributorsQuery());
   const { data: products } = useSuspenseQuery(productsQuery());
   const {data:pages}=useSuspenseQuery(websiteQuery());
-  const intro=pages.find(p=>p.slug==='home-introduction');
+  const cover=pages.find(p=>p.slug==='home-hero');
+   const intro=pages.find(p=>p.slug==='home-introduction');
   const primary = cats.filter((c) => c.is_primary);
   const featured = products.filter((p) => p.image_url).slice(0, 6);
 
   return (
     <>
-      <section className="relative isolate overflow-hidden bg-navy">
-        <img src={hero} alt="ENOL oil blending plant" width={1920} height={1088} fetchPriority="high" className="absolute inset-0 -z-10 h-full w-full object-cover" />
+      <section className="site-reveal relative isolate overflow-hidden bg-navy">
+        <img src={cover?.hero_image_url??facility.url} alt="Asian Lubricants Company manufacturing facility in Dhulabari" width={1920} height={1088} fetchPriority="high" className="absolute inset-0 -z-10 h-full w-full object-cover" />
         <div className="absolute inset-0 -z-10 bg-hero-overlay" />
-        <div className="mx-auto max-w-7xl px-6 py-24 md:py-36">
-          <p className="text-sm font-semibold uppercase tracking-[0.3em] text-amber">ENOL Lubricants · Made in Nepal</p>
+        <div className="mx-auto max-w-7xl px-6 py-16 md:py-24">
+          <p className="text-sm font-semibold uppercase tracking-[0.3em] text-amber">Asian Lubricants Company · Since 2015</p>
           <h1 className="mt-4 max-w-3xl text-5xl font-bold uppercase leading-[0.95] text-navy-foreground md:text-7xl">
-            Innovation.<br /><span className="text-accent">We Trust.</span>
+            {cover?.title??<>ENOL<br/><span className="text-navy-foreground">Lubricants.</span></>}
           </h1>
           <p className="mt-6 max-w-xl text-lg text-navy-foreground/80">
-            Engine oils, gear oils, hydraulic fluids and greases — blended, tested and packed at our own plant in Dhulabari, Jhapa.
+            Innovation. We Trust.<br/>Engine oils, gear oils, hydraulic fluids and greases — blended, tested and packed at our own plant in Dhulabari, Jhapa.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link to="/products" className="inline-flex items-center gap-2 rounded-md bg-accent px-6 py-3 font-semibold text-accent-foreground shadow-elegant">Explore Products <ArrowRight className="h-4 w-4" /></Link>
-            <Link to="/contact" search={{ type: "dealer" }} className="rounded-md border border-navy-foreground/40 px-6 py-3 font-semibold text-navy-foreground hover:bg-navy-foreground/10">Become a Dealer</Link>
-            <Link to="/contact" search={{ type: "quotation" }} className="rounded-md border border-navy-foreground/40 px-6 py-3 font-semibold text-navy-foreground hover:bg-navy-foreground/10">Request a Quotation</Link>
-            <Link to="/contact" className="rounded-md px-6 py-3 font-semibold text-amber underline-offset-4 hover:underline">Contact Our Team</Link>
+            <Button asChild variant="destructive" size="lg"><Link to="/products">Explore products <ArrowRight/></Link></Button>
+            <Button asChild variant="outline" size="lg" className="border-navy-foreground/40 bg-transparent text-navy-foreground hover:bg-navy-foreground/10 hover:text-navy-foreground"><Link to="/contact" search={{type:'quotation'}}>Request a quotation <ArrowRight/></Link></Button>
           </div>
+          <div className="mt-8 flex flex-wrap gap-6 text-xs text-navy-foreground/80"><span>Manufactured in Jhapa</span><span>Automotive & industrial</span><Link to="/contact" search={{type:'dealer'}} className="text-amber">Become a dealer →</Link></div>
         </div>
       </section>
 
@@ -98,12 +100,12 @@ function Home() {
           </p>
           <Link to="/about" className="mt-6 inline-flex items-center gap-2 font-semibold text-primary">Our story <ArrowRight className="h-4 w-4" /></Link>
         </div>
-        <img src={facility.url} alt="Asian Lubricants Company facility in Dhulabari, Jhapa" width={1280} height={864} loading="lazy" className="rounded-xl shadow-elegant" />
+        <img src={facility.url} alt="Asian Lubricants Company facility in Dhulabari, Jhapa" width={1280} height={864} loading="lazy" className="rounded-lg shadow-elegant" />
       </section>
 
       <section className="bg-secondary py-20">
         <div className="mx-auto max-w-7xl px-6">
-          <div className="flex flex-wrap items-end justify-between gap-4">
+          <div className="grid items-end gap-4 sm:grid-cols-[minmax(0,1fr)_auto]">
             <div>
               <p className="text-sm font-semibold uppercase tracking-[0.25em] text-accent">Product families</p>
               <h2 className="mt-2 text-4xl font-bold uppercase">Six ranges. One standard.</h2>
@@ -111,14 +113,11 @@ function Home() {
             <Link to="/products" className="font-semibold text-primary">View full catalogue →</Link>
           </div>
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {primary.map((c, i) => (
-              <Link key={c.id} to="/products" search={{ category: c.slug }} className="group relative overflow-hidden rounded-xl bg-brand p-6 text-primary-foreground shadow-elegant transition-transform hover:-translate-y-1">
-                <span className="font-display text-6xl font-bold text-primary-foreground/15">0{i + 1}</span>
-                <h3 className="mt-2 text-2xl font-bold uppercase">{c.name}</h3>
-                <p className="mt-2 text-sm text-primary-foreground/75">{c.description}</p>
-                <p className="mt-4 text-xs font-semibold uppercase tracking-wider text-amber">Packs {c.pack_range}</p>
-              </Link>
-            ))}
+            {primary.map((c, i) => {
+              const photo=products.find(p=>p.category?.slug===c.slug&&p.image_url);
+              const Icon=[Truck,Cog,Droplets,Cog,FlaskConical,Package][i]??Droplets;
+              return <Link key={c.id} to="/products" search={{category:c.slug}} className="group grid grid-cols-[minmax(0,1fr)_100px] items-center gap-3 rounded-lg border border-border bg-card p-5 transition-colors hover:border-primary"><div className="min-w-0"><Icon className="h-7 w-7 text-primary"/><h3 className="mt-4 text-2xl font-bold">{c.name}</h3><p className="mt-2 text-xs text-muted-foreground">{c.pack_range}</p><p className="mt-4 text-xs font-semibold text-primary">Explore range →</p></div>{photo?<img src={photo.image_url??''} alt={photo.name} className="h-36 w-24 object-contain" loading="lazy"/>:<Icon className="h-20 w-20 text-primary/20"/>}</Link>;
+            })}
           </div>
           {featured.length > 0 && (
             <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -137,7 +136,7 @@ function Home() {
 
       <section className="mx-auto max-w-7xl px-6 py-20">
         <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:items-center">
-          <img src={lab} alt="Quality testing of lubricant samples" width={1280} height={864} loading="lazy" className="rounded-xl shadow-elegant" />
+          <img src={lab} alt="Quality testing of lubricant samples" width={1280} height={864} loading="lazy" className="rounded-lg shadow-elegant" />
           <div>
             <p className="text-sm font-semibold uppercase tracking-[0.25em] text-accent">Manufacturing</p>
             <h2 className="mt-2 text-4xl font-bold uppercase">Built in Jhapa</h2>
@@ -161,13 +160,13 @@ function Home() {
         </div>
       </section>
 
-      <section className="bg-navy py-20 text-navy-foreground">
+      <section className="bg-card py-20 text-foreground">
         <div className="mx-auto max-w-7xl px-6">
           <p className="text-sm font-semibold uppercase tracking-[0.25em] text-amber">Institutional solutions</p>
           <h2 className="mt-2 text-4xl font-bold uppercase">Supplying Nepal's industries</h2>
           <div className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-9">
             {sectors.map((s) => (
-              <div key={s.label} className="rounded-lg border border-navy-foreground/15 p-4 text-center">
+              <div key={s.label} className="rounded-lg border border-border p-4 text-center">
                 <s.icon className="mx-auto h-7 w-7 text-amber" />
                 <p className="mt-2 text-xs font-medium">{s.label}</p>
               </div>
@@ -177,6 +176,12 @@ function Home() {
         </div>
       </section>
 
+      <section className="border-t border-border bg-card py-20"><div className="mx-auto max-w-7xl px-6"><p className="site-kicker">Business segments</p><h2 className="site-section-title mt-3">From daily journeys to national infrastructure.</h2><div className="mt-10 grid gap-8 md:grid-cols-3">{[
+        {icon:Cog,title:'Industrial lubricants',text:'Hydropower, cement, steel and manufacturing. Lubricants for machines that keep industry moving.'},
+        {icon:Truck,title:'Automotive & commercial',text:'Motorcycles, three-wheelers, tractors and transport fleets. An ENOL range for every working day.'},
+        {icon:RouteIcon,title:'Infrastructure & expansion',text:'Road construction, civil projects and urban development. Bitumen trading and transformer oil are proposed growth segments.'}
+      ].map(x=><div key={x.title} className="border-t-2 border-primary pt-6"><x.icon className="h-9 w-9 text-primary"/><h3 className="mt-5 text-3xl font-semibold">{x.title}</h3><p className="mt-3 text-sm leading-6 text-muted-foreground">{x.text}</p><Button asChild variant="link" className="mt-4 px-0"><Link to="/institutional">Discuss your requirement <ArrowRight/></Link></Button></div>)}</div></div></section>
+      <FinancialSection/>
       <section className="mx-auto grid max-w-7xl gap-10 px-6 py-20 lg:grid-cols-2">
         <div>
           <p className="text-sm font-semibold uppercase tracking-[0.25em] text-accent">Business enquiry</p>

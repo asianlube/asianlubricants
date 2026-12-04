@@ -30,7 +30,7 @@ function About() {
       <PageHero eyebrow="About us" title="Asian Lubricants Company" intro="Manufacturer, packager and distributor of ENOL Lubricants — Dhulabari, Jhapa, Nepal." />
       <section className="mx-auto grid max-w-7xl gap-10 px-6 py-16 md:grid-cols-2 md:items-center">
         <div className="space-y-4 text-muted-foreground">
-          <p>Asian Lubricants Company Pvt. Ltd. was established on 27 May 2015 (13 Jestha 2072). We blend and package automotive and industrial lubricants, manufacture grease, and distribute specialised fluids, transformer oil and bitumen.</p>
+          <p>Asian Lubricants Company Pvt. Ltd. was established on 27 May 2015 (13 Jestha 2072). We blend and package automotive and industrial lubricants, manufacture grease, and distribute specialised fluids. Transformer oil and bitumen trading are proposed expansion segments.</p>
           <p>Our flagship brand ENOL — "Innovation. We Trust." — reaches customers across Nepal through regional distributor hubs, retailers and direct institutional supply.</p>
           <div className="grid grid-cols-3 gap-4 pt-4">
             {stats.slice(0, 3).map((s) => (

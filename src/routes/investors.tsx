@@ -3,7 +3,8 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { ShieldCheck } from "lucide-react";
 import { PageHero } from "@/components/site/PageHero";
 import { EnquiryForm } from "@/components/site/EnquiryForm";
-import { milestonesQuery } from "@/lib/catalog";
+import { FinancialSection } from "@/components/site/FinancialSection";
+import { milestonesQuery, publicFinancialQuery } from "@/lib/catalog";
 
 export const Route = createFileRoute("/investors")({
   head: () => ({
@@ -16,7 +17,7 @@ export const Route = createFileRoute("/investors")({
       { name: "twitter:card", content: "summary" },
     ],
   }),
-  loader: ({ context }) => context.queryClient.ensureQueryData(milestonesQuery()),
+  loader: ({ context }) => Promise.all([context.queryClient.ensureQueryData(milestonesQuery()),context.queryClient.ensureQueryData(publicFinancialQuery())]),
   component: Investors,
 });
 
@@ -24,7 +25,8 @@ function Investors() {
   const { data: ms } = useSuspenseQuery(milestonesQuery());
   return (
     <>
-      <PageHero eyebrow="Investor relations" title="Building Nepal's lubricant industry" intro="Corporate milestones and growth plans, including expansion into transformer oil and bitumen." />
+      <PageHero eyebrow="Investor relations" title="Asian Lubricants · Investor relations" intro="Corporate milestones and growth plans, including expansion into transformer oil and bitumen." />
+      <FinancialSection/>
       <section className="mx-auto grid max-w-7xl gap-10 px-6 py-16 lg:grid-cols-2">
         <div>
           <h2 className="text-3xl font-bold uppercase">Registration milestones</h2>
