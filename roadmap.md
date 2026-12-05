@@ -1,7 +1,7 @@
 # Roadmap — ENOL platform
 - [x] Phase 1a: corporate website, live catalogue, distributor map, enquiry forms (database-backed)
 - [x] Phase 1b core: sign-in, profile, admin products/categories/prices/distributors/statistics/enquiries/roles/audit records and editable website sections
-- [ ] Phase 1b remaining: managed media/document uploads, full-page CMS, granular configurable staff permissions and account suspension
+- [x] Phase 1b remaining: managed media/document uploads, full-page CMS, granular configurable staff permissions and account suspension
 - [ ] Phase 2: dealer & customer portals, notifications
 - [ ] Phase 3: orders, quotations, pricing versions, CRM, institutional portal
 - [ ] Phase 4: inventory, batches, production, BOM, quality, procurement
@@ -10,10 +10,13 @@
 - Waiting on user: company email/social links; phone numbers sourced from investor deck
 - [x] Place six uploaded product photographs/posters in catalogue, product galleries and homepage
 - [x] Secure first Super Admin provisioning reserved for approved verified email
-- [ ] Owner activation: waiting for approved owner to register and verify email; access automatically activates on opening account
+- [ ] Owner access: requester has a verified account but no staff role; existing Super Admin must assign access
 - [x] Review investor deck; incorporate company photos, segments and relevant information; keep financial claims unpublished
-- [ ] Current request: complete full-page CMS, secure uploads, configurable permissions and account suspension
-- [ ] Current request: redesign public pages and management dashboard from supplied references
-- [ ] Current request: review entire deck, add business segments and approval-controlled financial versions
-- [ ] Current request: live Google Maps distributor markers and verification
-- [ ] Correct Kathmandu distributor marker to Naxal (user confirmed)
+- [x] Current request: complete full-page CMS, secure uploads, configurable permissions and account suspension
+- [x] Current request: redesign public pages and management dashboard from supplied references
+- [x] Current request: review entire deck, add business segments and approval-controlled financial versions
+- [x] Current request: implement Google Maps distributor markers
+- [ ] Live Google Maps validation: waiting on user to verify on the authorized published site (sandbox cannot validate Maps)
+- [x] Correct Kathmandu distributor marker to Naxal (user confirmed; neighbourhood centre, not exact business entrance)
+
+- [ ] Publish financial disclosures: waiting on Super Admin verification of source discrepancies and explicit publication

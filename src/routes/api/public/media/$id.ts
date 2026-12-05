@@ -7,7 +7,7 @@ export const Route=createFileRoute('/api/public/media/$id')({server:{handlers:{G
  const id=z.string().uuid().safeParse(params.id);
  if(!id.success)return new Response('Not found',{status:404});
  const url=process.env['SUPABASE_URL'];
- const key=process.env['SUPABASE_ANON_KEY'];
+ const key=process.env['SUPABASE_PUBLISHABLE_KEY']??process.env['SUPABASE_ANON_KEY'];
  if(!url||!key)return new Response('Unavailable',{status:503});
  const db=createClient<Database>(url,key,{auth:{persistSession:false},global:{fetch:(input,init)=>{const headers=new Headers(init?.headers);if(key.startsWith('sb_')&&headers.get('Authorization')===`Bearer ${key}`)headers.delete('Authorization');headers.set('apikey',key);return fetch(input,{...init,headers});}}});
  const row=await db.from('media_assets').select('file_path,mime_type').eq('id',id.data).eq('is_published',true).neq('mime_type','application/pdf').maybeSingle();
