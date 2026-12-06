@@ -43,6 +43,48 @@
       "when": 1796315008810,
       "tag": "0005_secure_media_and_access_policies",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796535110708,
+      "tag": "0006_create_dealer_applications",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1796535130899,
+      "tag": "0007_create_dealer_customer_records",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1796535149062,
+      "tag": "0008_create_announcements_preferences",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1796535167704,
+      "tag": "0009_create_notifications_enquiry_owners",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1796535211699,
+      "tag": "0010_phase_2_workflows_notifications",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1796535272643,
+      "tag": "0011_portal_registration_staff_alerts",
+      "breakpoints": true
     }
   ]
 }

@@ -66,6 +66,51 @@ export type Database = {
         }
         Relationships: []
       }
+      announcements: {
+        Row: {
+          audience: string
+          body: string
+          created_at: string
+          created_by: string | null
+          id: string
+          is_published: boolean
+          published_at: string | null
+          title: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          audience?: string
+          body: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          is_published?: boolean
+          published_at?: string | null
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          audience?: string
+          body?: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          is_published?: boolean
+          published_at?: string | null
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "announcements_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       audit_logs: {
         Row: {
           action: string
@@ -127,6 +172,234 @@ export type Database = {
           title?: string
         }
         Relationships: []
+      }
+      customers: {
+        Row: {
+          address: string
+          business_name: string | null
+          created_at: string
+          district: string
+          email: string
+          full_name: string
+          id: string
+          mobile: string
+          municipality: string
+          pan_vat: string | null
+          province: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          address: string
+          business_name?: string | null
+          created_at?: string
+          district: string
+          email: string
+          full_name: string
+          id?: string
+          mobile: string
+          municipality: string
+          pan_vat?: string | null
+          province: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          address?: string
+          business_name?: string | null
+          created_at?: string
+          district?: string
+          email?: string
+          full_name?: string
+          id?: string
+          mobile?: string
+          municipality?: string
+          pan_vat?: string | null
+          province?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "customers_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      dealer_applications: {
+        Row: {
+          address: string
+          business_name: string
+          city: string
+          contact_person: string
+          created_at: string
+          district: string
+          email: string
+          id: string
+          pan_vat: string | null
+          phone: string
+          province: string
+          registration_number: string | null
+          review_notes: string | null
+          reviewed_at: string | null
+          reviewed_by: string | null
+          status: string
+          territory: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          address: string
+          business_name: string
+          city: string
+          contact_person: string
+          created_at?: string
+          district: string
+          email: string
+          id?: string
+          pan_vat?: string | null
+          phone: string
+          province: string
+          registration_number?: string | null
+          review_notes?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: string
+          territory: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          address?: string
+          business_name?: string
+          city?: string
+          contact_person?: string
+          created_at?: string
+          district?: string
+          email?: string
+          id?: string
+          pan_vat?: string | null
+          phone?: string
+          province?: string
+          registration_number?: string | null
+          review_notes?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: string
+          territory?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "dealer_applications_reviewed_by_fkey"
+            columns: ["reviewed_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "dealer_applications_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      dealers: {
+        Row: {
+          address: string
+          application_id: string | null
+          approved_at: string
+          approved_by: string | null
+          business_name: string
+          city: string
+          contact_person: string
+          created_at: string
+          district: string
+          email: string
+          id: string
+          pan_vat: string | null
+          phone: string
+          province: string
+          registration_number: string | null
+          status: string
+          territory: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          address: string
+          application_id?: string | null
+          approved_at?: string
+          approved_by?: string | null
+          business_name: string
+          city: string
+          contact_person: string
+          created_at?: string
+          district: string
+          email: string
+          id?: string
+          pan_vat?: string | null
+          phone: string
+          province: string
+          registration_number?: string | null
+          status?: string
+          territory: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          address?: string
+          application_id?: string | null
+          approved_at?: string
+          approved_by?: string | null
+          business_name?: string
+          city?: string
+          contact_person?: string
+          created_at?: string
+          district?: string
+          email?: string
+          id?: string
+          pan_vat?: string | null
+          phone?: string
+          province?: string
+          registration_number?: string | null
+          status?: string
+          territory?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "dealers_application_id_fkey"
+            columns: ["application_id"]
+            isOneToOne: true
+            referencedRelation: "dealer_applications"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "dealers_approved_by_fkey"
+            columns: ["approved_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "dealers_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       distributors: {
         Row: {
@@ -191,6 +464,7 @@ export type Database = {
           product_id: string | null
           segment: string | null
           status: string
+          user_id: string | null
         }
         ComputedFields: never
         Insert: {
@@ -206,6 +480,7 @@ export type Database = {
           product_id?: string | null
           segment?: string | null
           status?: string
+          user_id?: string | null
         }
         Update: {
           company?: string | null
@@ -220,6 +495,7 @@ export type Database = {
           product_id?: string | null
           segment?: string | null
           status?: string
+          user_id?: string | null
         }
         Relationships: [
           {
@@ -227,6 +503,13 @@ export type Database = {
             columns: ["product_id"]
             isOneToOne: false
             referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "enquiries_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
         ]
@@ -313,6 +596,94 @@ export type Database = {
           title?: string
         }
         Relationships: []
+      }
+      notification_preferences: {
+        Row: {
+          announcements: boolean
+          created_at: string
+          dealer_updates: boolean
+          enquiry_updates: boolean
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          announcements?: boolean
+          created_at?: string
+          dealer_updates?: boolean
+          enquiry_updates?: boolean
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          announcements?: boolean
+          created_at?: string
+          dealer_updates?: boolean
+          enquiry_updates?: boolean
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "notification_preferences_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      notifications: {
+        Row: {
+          announcement_id: string | null
+          body: string
+          created_at: string
+          id: string
+          kind: string
+          link: string | null
+          read_at: string | null
+          title: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          announcement_id?: string | null
+          body: string
+          created_at?: string
+          id?: string
+          kind: string
+          link?: string | null
+          read_at?: string | null
+          title: string
+          user_id: string
+        }
+        Update: {
+          announcement_id?: string | null
+          body?: string
+          created_at?: string
+          id?: string
+          kind?: string
+          link?: string | null
+          read_at?: string | null
+          title?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "notifications_announcement_id_fkey"
+            columns: ["announcement_id"]
+            isOneToOne: false
+            referencedRelation: "announcements"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "notifications_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       product_categories: {
         Row: {
@@ -660,6 +1031,21 @@ export type Database = {
         Returns: boolean
       }
       is_staff: { Args: { _user_id: string }; Returns: boolean }
+      mark_notifications_read: { Args: { _id?: string }; Returns: number }
+      register_customer: {
+        Args: {
+          _address: string
+          _business_name: string
+          _district: string
+          _email: string
+          _full_name: string
+          _mobile: string
+          _municipality: string
+          _pan_vat: string
+          _province: string
+        }
+        Returns: string
+      }
     }
     Enums: {
       app_role:
