@@ -2,6 +2,8 @@
 - [x] Phase 1a: corporate website, live catalogue, distributor map, enquiry forms (database-backed)
 - [x] Phase 1b core: sign-in, profile, admin products/categories/prices/distributors/statistics/enquiries/roles/audit records and editable website sections
 - [x] Phase 1b remaining: managed media/document uploads, full-page CMS, granular configurable staff permissions and account suspension
+- [ ] Current request: Phase 2 dealer applications/approval, customer registration and portals, enquiry tracking, announcements and notification preferences
+- [ ] Publish approved financial records: FY 2082/83 resolved as NPR 10,125,890; verify public readback; conflicting share structures remain private
 - [ ] Phase 2: dealer & customer portals, notifications
 - [ ] Phase 3: orders, quotations, pricing versions, CRM, institutional portal
 - [ ] Phase 4: inventory, batches, production, BOM, quality, procurement
