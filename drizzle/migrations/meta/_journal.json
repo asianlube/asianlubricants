@@ -92,6 +92,13 @@
       "when": 1798781325744,
       "tag": "0012_restrict_staff_permissions_read",
       "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1798783698483,
+      "tag": "0013_publish_final_presentation_release",
+      "breakpoints": true
     }
   ]
 }

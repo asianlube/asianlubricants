@@ -22,3 +22,9 @@
 - [x] Correct Kathmandu distributor marker to Naxal (user confirmed; neighbourhood centre, not exact business entrance)
 
 - [ ] Publish financial disclosures: waiting on Super Admin verification of source discrepancies and explicit publication
+
+## Final presentation and Phase 2 completion — January 2027
+- [ ] Publish management-approved final presentation snapshot, all 58 slides and financial/peer/dividend data with source labels.
+- [ ] Redesign homepage and matching landing-page sections using final presentation styling.
+- [ ] Complete dealer/customer/notification screens and staff application/announcement controls.
+- [ ] Verify public presentation, signed-in registration/enquiry/preferences, approval and access isolation.

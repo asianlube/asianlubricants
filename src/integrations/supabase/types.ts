@@ -685,6 +685,43 @@ export type Database = {
           },
         ]
       }
+      presentation_releases: {
+        Row: {
+          approval_basis: string
+          approved_on: string
+          created_at: string
+          id: string
+          is_published: boolean
+          payload: NonNullable<Json>
+          slug: string
+          source_filename: string
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          approval_basis: string
+          approved_on: string
+          created_at?: string
+          id?: string
+          is_published?: boolean
+          payload: NonNullable<Json>
+          slug: string
+          source_filename: string
+          title: string
+        }
+        Update: {
+          approval_basis?: string
+          approved_on?: string
+          created_at?: string
+          id?: string
+          is_published?: boolean
+          payload?: NonNullable<Json>
+          slug?: string
+          source_filename?: string
+          title?: string
+        }
+        Relationships: []
+      }
       product_categories: {
         Row: {
           created_at: string
