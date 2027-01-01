@@ -56,8 +56,8 @@ export const saveCustomerRegistration = createServerFn({ method: 'POST' }).middl
       _province: data.province,
       _district: data.district,
       _municipality: data.municipality,
-      _business_name: data.business_name,
-      _pan_vat: data.pan_vat,
+      _business_name: data.business_name ?? '',
+      _pan_vat: data.pan_vat ?? '',
     });
     if (error) throw new Error('Customer registration could not be saved');
     return { saved: true };
@@ -96,7 +96,7 @@ export const getNotifications = createServerFn({ method: 'GET' }).middleware([re
 export const markNotificationRead = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth])
   .inputValidator(v => z.object({ id: z.string().uuid().optional() }).parse(v))
   .handler(async ({ context, data }) => {
-    const { error } = await context.supabase.rpc('mark_notifications_read', { _id: data.id ?? null });
+    const { error } = await context.supabase.rpc('mark_notifications_read', data.id ? { _id: data.id } : {});
     if (error) throw new Error('Notification could not be updated');
     return { saved: true };
   });
