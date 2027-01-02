@@ -1,11 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { ArrowRight, Droplets, FlaskConical, Package, Warehouse, Factory, TrendingUp, Zap, Mountain, Hammer, HardHat, Truck, Building2, Landmark, Route as RouteIcon, Cog } from "lucide-react";
-import { categoriesQuery, distributorsQuery, productsQuery, statsQuery, websiteQuery, publicFinancialQuery } from "@/lib/catalog";
+import { categoriesQuery, distributorsQuery, productsQuery, statsQuery, websiteQuery, publicFinancialQuery, presentationQuery } from "@/lib/catalog";
 import { NepalMap } from "@/components/site/NepalMap";
 import { EnquiryForm } from "@/components/site/EnquiryForm";
 import { Button } from "@/components/ui/button";
-import { FinancialSection } from "@/components/site/FinancialSection";
+import { FinancialPresentation, DividendPresentation, PeerPresentation, OwnershipPresentation, GrowthPresentation, SlideLibrary } from "@/components/site/PresentationSections";
 import facility from "@/assets/company-facility.jpg.asset.json";
 import production from "@/assets/city-max-production.jpg.asset.json";
 import lab from "@/assets/quality-lab.jpg";
@@ -28,7 +28,7 @@ export const Route = createFileRoute("/")({
       context.queryClient.ensureQueryData(distributorsQuery()),
       context.queryClient.ensureQueryData(productsQuery()),
       context.queryClient.ensureQueryData(websiteQuery()),
-      context.queryClient.ensureQueryData(publicFinancialQuery()),
+      context.queryClient.ensureQueryData(presentationQuery()),
     ]),
   component: Home,
 });
@@ -61,24 +61,17 @@ function Home() {
 
   return (
     <>
-      <section className="site-reveal relative isolate overflow-hidden bg-navy">
-        <img src={cover?.hero_image_url??facility.url} alt="Asian Lubricants Company manufacturing facility in Dhulabari" width={1920} height={1088} fetchPriority="high" className="absolute inset-0 -z-10 h-full w-full object-cover" />
-        <div className="absolute inset-0 -z-10 bg-hero-overlay" />
-        <div className="mx-auto max-w-7xl px-6 py-16 md:py-24">
-          <p className="text-sm font-semibold uppercase tracking-[0.3em] text-amber">Asian Lubricants Company · Since 2015</p>
-          <h1 className="mt-4 max-w-3xl text-5xl font-bold uppercase leading-[0.95] text-navy-foreground md:text-7xl">
-            {cover?.title??<>ENOL<br/><span className="text-navy-foreground">Lubricants.</span></>}
-          </h1>
-          <p className="mt-6 max-w-xl text-lg text-navy-foreground/80">
-            Innovation. We Trust.<br/>Engine oils, gear oils, hydraulic fluids and greases — blended, tested and packed at our own plant in Dhulabari, Jhapa.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Button asChild variant="destructive" size="lg"><Link to="/products">Explore products <ArrowRight/></Link></Button>
-            <Button asChild variant="outline" size="lg" className="border-navy-foreground/40 bg-transparent text-navy-foreground hover:bg-navy-foreground/10 hover:text-navy-foreground"><Link to="/contact" search={{type:'quotation'}}>Request a quotation <ArrowRight/></Link></Button>
-          </div>
-          <div className="mt-8 flex flex-wrap gap-6 text-xs text-navy-foreground/80"><span>Manufactured in Jhapa</span><span>Automotive & industrial</span><Link to="/contact" search={{type:'dealer'}} className="text-amber">Become a dealer →</Link></div>
+      <section className="deck-hero site-reveal overflow-hidden">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 py-16 lg:grid-cols-[1.1fr_1fr] lg:py-24">
+          <div><p className="text-xs font-semibold uppercase tracking-[.18em] text-deck-lime">Nepal-made · Since 2015</p>
+          <h1 className="mt-6 text-5xl font-bold leading-[1.04] md:text-7xl">Asian<br/><em>Lubricants.</em><br/>Built for what's next.</h1>
+          <p className="mt-7 max-w-lg text-base leading-7 text-navy-foreground/75">ENOL Lubricants. Innovation. We Trust.<br/>From everyday journeys to national infrastructure — manufactured at our own plant in Dhulabari, Jhapa.</p>
+          <div className="mt-8 flex flex-wrap gap-3"><Button asChild size="lg" className="bg-deck-lime text-deck-ink hover:bg-deck-lime/90"><Link to="/products">Explore ENOL <ArrowRight/></Link></Button><Button asChild variant="outline" size="lg" className="border-navy-foreground/40 bg-transparent text-navy-foreground hover:bg-navy-foreground/10 hover:text-navy-foreground"><Link to="/investors">Investor overview <ArrowRight/></Link></Button></div>
+          <div className="mt-9 flex flex-wrap gap-5 text-xs text-navy-foreground/75"><span>Company-owned facility</span><span>Automotive & industrial</span><Link to="/dealer" className="text-deck-lime">Become a dealer ↗</Link></div></div>
+          <div className="relative pb-2 pr-2"><img src={cover?.hero_image_url??facility.url} alt="Asian Lubricants Company facility in Dhulabari" width={1280} height={864} fetchPriority="high" className="deck-hero-image aspect-[4/3] w-full object-cover"/><div className="relative mt-7 flex justify-between gap-4 border-t border-navy-foreground/25 pt-4 text-xs"><span>01 / Company & facility</span><span className="text-deck-lime">Dhulabari · Jhapa · Nepal</span></div></div>
         </div>
       </section>
+      <section className="border-b border-border bg-card"><div className="deck-container flex flex-wrap gap-x-8 gap-y-3 py-5 text-xs font-semibold"><a href="#financial-performance">Financial performance ↗</a><a href="#dividend-plans">Dividend plans ↗</a><a href="#listed-peers">Listed peers ↗</a><a href="#market-growth">Market & growth ↗</a><Link to="/presentation">All 58 slides ↗</Link></div></section>
 
       <section className="border-b border-border bg-card">
         <div className="mx-auto grid max-w-7xl grid-cols-2 gap-px bg-border md:grid-cols-6">
@@ -181,7 +174,13 @@ function Home() {
         {icon:Truck,title:'Automotive & commercial',text:'Motorcycles, three-wheelers, tractors and transport fleets. An ENOL range for every working day.'},
         {icon:RouteIcon,title:'Infrastructure & expansion',text:'Road construction, civil projects and urban development. Bitumen trading and transformer oil are proposed growth segments.'}
       ].map(x=><div key={x.title} className="border-t-2 border-primary pt-6"><x.icon className="h-9 w-9 text-primary"/><h3 className="mt-5 text-3xl font-semibold">{x.title}</h3><p className="mt-3 text-sm leading-6 text-muted-foreground">{x.text}</p><Button asChild variant="link" className="mt-4 px-0"><Link to="/institutional">Discuss your requirement <ArrowRight/></Link></Button></div>)}</div></div></section>
-      <FinancialSection/>
+      <FinancialPresentation/>
+      <OwnershipPresentation/>
+      <DividendPresentation/>
+      <PeerPresentation/>
+      <GrowthPresentation detailed/>
+      <section className="deck-hero py-16"><div className="deck-container flex flex-wrap items-center justify-between gap-8"><div><p className="text-xs uppercase tracking-widest text-deck-lime">One connected ENOL ecosystem</p><h2 className="mt-4 text-3xl font-bold">Your next chapter starts here.</h2><p className="mt-4 text-sm text-navy-foreground/75">Dealer applications, customer registration and account-linked enquiries.</p></div><div className="flex flex-wrap gap-3"><Button asChild className="bg-deck-lime text-deck-ink hover:bg-deck-lime/90"><Link to="/dealer">Dealer portal <ArrowRight/></Link></Button><Button asChild variant="outline"><Link to="/customer">Customer portal <ArrowRight/></Link></Button></div></div></section>
+      <SlideLibrary groups={['company','ownership','products','financials','growth']} title="All 58 slides. One complete story."/>
       <section className="mx-auto grid max-w-7xl gap-10 px-6 py-20 lg:grid-cols-2">
         <div>
           <p className="text-sm font-semibold uppercase tracking-[0.25em] text-accent">Business enquiry</p>

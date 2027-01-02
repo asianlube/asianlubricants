@@ -1,3 +1,5 @@
+import { SlideLibrary } from "@/components/site/PresentationSections";
+import { presentationQuery } from "@/lib/catalog";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { PageHero } from "@/components/site/PageHero";
@@ -15,7 +17,7 @@ export const Route = createFileRoute("/dealer-network")({
       { name: "twitter:card", content: "summary" },
     ],
   }),
-  loader: ({ context }) => context.queryClient.ensureQueryData(distributorsQuery()),
+  loader: ({ context }) => Promise.all([context.queryClient.ensureQueryData(distributorsQuery()),context.queryClient.ensureQueryData(presentationQuery())]),
   component: Dealers,
 });
 
@@ -33,9 +35,10 @@ function Dealers() {
             <h2 className="text-4xl font-bold uppercase">Become an ENOL dealer</h2>
             <p className="mt-2 text-navy-foreground/75">Grow your business with a trusted Nepali lubricant brand.</p>
           </div>
-          <Link to="/contact" search={{ type: "dealer" }} className="rounded-md bg-accent px-6 py-3 font-semibold text-accent-foreground">Apply now</Link>
+          <Link to="/dealer" className="rounded-md bg-accent px-6 py-3 font-semibold text-accent-foreground">Apply now</Link>
         </div>
       </section>
+      <SlideLibrary groups={["company"]}/>
     </>
   );
 }

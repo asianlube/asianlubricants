@@ -44,3 +44,4 @@ use the editor.
 - Financial disclosures require Super Admin approval, keep source discrepancies as drafts, and retain audit versions; public reads explicitly require approved publication.
 - CMS full pages use /company/$slug and shared page-cover overrides; navigation lists only published page records so editors need no source changes.
 - Distributor maps use the Google Maps callback loader and persisted coordinates; never call Places from the browser or geocode on page view.
+- Presentation releases are immutable approved source-document snapshots, separate from accounting review records; preserve historical/projection labels and source pages rather than treating deck values as operational ledger entries.

@@ -134,7 +134,7 @@ function RootComponent() {
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <SessionProvider>
       {!dashboard&&<Header />}
-      <main>
+      <main className={dashboard ? undefined : "deck-site"}>
         <Outlet />
       </main>
       {!dashboard&&<Footer />}

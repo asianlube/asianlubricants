@@ -18,9 +18,13 @@ import { Route as DealerNetworkRouteImport } from './routes/dealer-network'
 import { Route as InstitutionalRouteImport } from './routes/institutional'
 import { Route as InvestorsRouteImport } from './routes/investors'
 import { Route as ManufacturingRouteImport } from './routes/manufacturing'
+import { Route as PresentationRouteImport } from './routes/presentation'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as AuthenticatedAccountRouteImport } from './routes/_authenticated/account'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
+import { Route as AuthenticatedCustomerRouteImport } from './routes/_authenticated/customer'
+import { Route as AuthenticatedDealerRouteImport } from './routes/_authenticated/dealer'
+import { Route as AuthenticatedNotificationsRouteImport } from './routes/_authenticated/notifications'
 import { Route as CompanySlugRouteImport } from './routes/company.$slug'
 import { Route as ProductsIndexRouteImport } from './routes/products.index'
 import { Route as ProductsSlugRouteImport } from './routes/products.$slug'
@@ -72,6 +76,11 @@ const ManufacturingRoute = ManufacturingRouteImport.update({
   path: '/manufacturing',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PresentationRoute = PresentationRouteImport.update({
+  id: '/presentation',
+  path: '/presentation',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
   id: '/reset-password',
   path: '/reset-password',
@@ -87,6 +96,22 @@ const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedCustomerRoute = AuthenticatedCustomerRouteImport.update({
+  id: '/customer',
+  path: '/customer',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedDealerRoute = AuthenticatedDealerRouteImport.update({
+  id: '/dealer',
+  path: '/dealer',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedNotificationsRoute =
+  AuthenticatedNotificationsRouteImport.update({
+    id: '/notifications',
+    path: '/notifications',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const CompanySlugRoute = CompanySlugRouteImport.update({
   id: '/company/$slug',
   path: '/company/$slug',
@@ -128,9 +153,13 @@ export interface FileRoutesByFullPath {
   '/institutional': typeof InstitutionalRoute
   '/investors': typeof InvestorsRoute
   '/manufacturing': typeof ManufacturingRoute
+  '/presentation': typeof PresentationRoute
   '/reset-password': typeof ResetPasswordRoute
   '/account': typeof AuthenticatedAccountRoute
   '/admin': typeof AuthenticatedAdminRouteWithChildren
+  '/customer': typeof AuthenticatedCustomerRoute
+  '/dealer': typeof AuthenticatedDealerRoute
+  '/notifications': typeof AuthenticatedNotificationsRoute
   '/company/$slug': typeof CompanySlugRoute
   '/products/$slug': typeof ProductsSlugRoute
   '/products/': typeof ProductsIndexRoute
@@ -147,8 +176,12 @@ export interface FileRoutesByTo {
   '/institutional': typeof InstitutionalRoute
   '/investors': typeof InvestorsRoute
   '/manufacturing': typeof ManufacturingRoute
+  '/presentation': typeof PresentationRoute
   '/reset-password': typeof ResetPasswordRoute
   '/account': typeof AuthenticatedAccountRoute
+  '/customer': typeof AuthenticatedCustomerRoute
+  '/dealer': typeof AuthenticatedDealerRoute
+  '/notifications': typeof AuthenticatedNotificationsRoute
   '/company/$slug': typeof CompanySlugRoute
   '/products/$slug': typeof ProductsSlugRoute
   '/products': typeof ProductsIndexRoute
@@ -167,9 +200,13 @@ export interface FileRoutesById {
   '/institutional': typeof InstitutionalRoute
   '/investors': typeof InvestorsRoute
   '/manufacturing': typeof ManufacturingRoute
+  '/presentation': typeof PresentationRoute
   '/reset-password': typeof ResetPasswordRoute
   '/_authenticated/account': typeof AuthenticatedAccountRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRouteWithChildren
+  '/_authenticated/customer': typeof AuthenticatedCustomerRoute
+  '/_authenticated/dealer': typeof AuthenticatedDealerRoute
+  '/_authenticated/notifications': typeof AuthenticatedNotificationsRoute
   '/company/$slug': typeof CompanySlugRoute
   '/products/$slug': typeof ProductsSlugRoute
   '/products/': typeof ProductsIndexRoute
@@ -188,9 +225,13 @@ export interface FileRouteTypes {
     | '/institutional'
     | '/investors'
     | '/manufacturing'
+    | '/presentation'
     | '/reset-password'
     | '/account'
     | '/admin'
+    | '/customer'
+    | '/dealer'
+    | '/notifications'
     | '/company/$slug'
     | '/products/$slug'
     | '/products/'
@@ -207,8 +248,12 @@ export interface FileRouteTypes {
     | '/institutional'
     | '/investors'
     | '/manufacturing'
+    | '/presentation'
     | '/reset-password'
     | '/account'
+    | '/customer'
+    | '/dealer'
+    | '/notifications'
     | '/company/$slug'
     | '/products/$slug'
     | '/products'
@@ -226,9 +271,13 @@ export interface FileRouteTypes {
     | '/institutional'
     | '/investors'
     | '/manufacturing'
+    | '/presentation'
     | '/reset-password'
     | '/_authenticated/account'
     | '/_authenticated/admin'
+    | '/_authenticated/customer'
+    | '/_authenticated/dealer'
+    | '/_authenticated/notifications'
     | '/company/$slug'
     | '/products/$slug'
     | '/products/'
@@ -247,6 +296,7 @@ export interface RootRouteChildren {
   InstitutionalRoute: typeof InstitutionalRoute
   InvestorsRoute: typeof InvestorsRoute
   ManufacturingRoute: typeof ManufacturingRoute
+  PresentationRoute: typeof PresentationRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   CompanySlugRoute: typeof CompanySlugRoute
   ProductsSlugRoute: typeof ProductsSlugRoute
@@ -319,6 +369,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ManufacturingRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/presentation': {
+      id: '/presentation'
+      path: '/presentation'
+      fullPath: '/presentation'
+      preLoaderRoute: typeof PresentationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/reset-password': {
       id: '/reset-password'
       path: '/reset-password'
@@ -338,6 +395,27 @@ declare module '@tanstack/react-router' {
       path: '/admin'
       fullPath: '/admin'
       preLoaderRoute: typeof AuthenticatedAdminRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/customer': {
+      id: '/_authenticated/customer'
+      path: '/customer'
+      fullPath: '/customer'
+      preLoaderRoute: typeof AuthenticatedCustomerRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/dealer': {
+      id: '/_authenticated/dealer'
+      path: '/dealer'
+      fullPath: '/dealer'
+      preLoaderRoute: typeof AuthenticatedDealerRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/notifications': {
+      id: '/_authenticated/notifications'
+      path: '/notifications'
+      fullPath: '/notifications'
+      preLoaderRoute: typeof AuthenticatedNotificationsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/company/$slug': {
@@ -401,11 +479,17 @@ const AuthenticatedAdminRouteWithChildren =
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedAccountRoute: typeof AuthenticatedAccountRoute
   AuthenticatedAdminRoute: typeof AuthenticatedAdminRouteWithChildren
+  AuthenticatedCustomerRoute: typeof AuthenticatedCustomerRoute
+  AuthenticatedDealerRoute: typeof AuthenticatedDealerRoute
+  AuthenticatedNotificationsRoute: typeof AuthenticatedNotificationsRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAccountRoute: AuthenticatedAccountRoute,
   AuthenticatedAdminRoute: AuthenticatedAdminRouteWithChildren,
+  AuthenticatedCustomerRoute: AuthenticatedCustomerRoute,
+  AuthenticatedDealerRoute: AuthenticatedDealerRoute,
+  AuthenticatedNotificationsRoute: AuthenticatedNotificationsRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =
@@ -421,6 +505,7 @@ const rootRouteChildren: RootRouteChildren = {
   InstitutionalRoute: InstitutionalRoute,
   InvestorsRoute: InvestorsRoute,
   ManufacturingRoute: ManufacturingRoute,
+  PresentationRoute: PresentationRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   CompanySlugRoute: CompanySlugRoute,
   ProductsSlugRoute: ProductsSlugRoute,

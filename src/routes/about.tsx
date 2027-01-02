@@ -1,3 +1,5 @@
+import { SlideLibrary } from "@/components/site/PresentationSections";
+import { presentationQuery } from "@/lib/catalog";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { PageHero } from "@/components/site/PageHero";
@@ -16,7 +18,7 @@ export const Route = createFileRoute("/about")({
       { name: "twitter:card", content: "summary" },
     ],
   }),
-  loader: ({ context }) => Promise.all([context.queryClient.ensureQueryData(milestonesQuery()), context.queryClient.ensureQueryData(statsQuery()),context.queryClient.ensureQueryData(websiteQuery())]),
+  loader: ({ context }) => Promise.all([context.queryClient.ensureQueryData(presentationQuery()),context.queryClient.ensureQueryData(milestonesQuery()), context.queryClient.ensureQueryData(statsQuery()),context.queryClient.ensureQueryData(websiteQuery())]),
   component: About,
 });
 
@@ -56,6 +58,7 @@ function About() {
           <Link to="/investors" className="font-semibold text-primary">Investor relations →</Link>
         </div>
       </section>
+      <SlideLibrary groups={["company"]}/>
     </>
   );
 }

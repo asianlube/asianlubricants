@@ -1,3 +1,5 @@
+import { SlideLibrary, GrowthPresentation } from "@/components/site/PresentationSections";
+import { presentationQuery } from "@/lib/catalog";
 import bitumen from '@/assets/bitumen-concept.jpg.asset.json';
 import transformer from '@/assets/transformer-oil-concept.jpg.asset.json';
 import { Button } from '@/components/ui/button';
@@ -20,7 +22,7 @@ export const Route = createFileRoute("/institutional")({
       { name: "twitter:card", content: "summary" },
     ],
   }),
-  loader:({context})=>context.queryClient.ensureQueryData(websiteQuery()),
+  loader:({context})=>Promise.all([context.queryClient.ensureQueryData(websiteQuery()),context.queryClient.ensureQueryData(presentationQuery())]),
   component: Institutional,
 });
 
@@ -56,6 +58,7 @@ function Institutional() {
         <h2 className="mb-4 text-3xl font-bold uppercase">Request a bulk quotation</h2>
         <EnquiryForm defaultType="institutional" />
       </section>
+      <GrowthPresentation detailed/><SlideLibrary groups={["growth"]}/>
     </>
   );
 }

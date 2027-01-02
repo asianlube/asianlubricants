@@ -27,7 +27,7 @@ export function Header() {
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-1.5 text-xs">
           <span>Asian Lubricants Company Pvt. Ltd. · Dhulabari, Jhapa, Nepal</span>
           <span className="flex items-center gap-4">
-            {user ? <><Link to="/account" className="hover:text-amber">My account</Link><Button variant="link" className="h-auto p-0 text-navy-foreground" onClick={signOut}>Sign out</Button></> : <><Link to="/auth" className="hover:text-amber">Dealer Login</Link><Link to="/auth" className="hover:text-amber">Customer Login</Link><Link to="/auth" className="hover:text-amber">Staff Login</Link></>}
+            {user ? <><Link to="/dealer" className="hover:text-amber">Dealer portal</Link><Link to="/customer" className="hover:text-amber">Customer portal</Link><Link to="/notifications" className="hover:text-amber">Notifications</Link><Link to="/account" className="hover:text-amber">My account</Link><Button variant="link" className="h-auto p-0 text-navy-foreground" onClick={signOut}>Sign out</Button></> : <><Link to="/dealer" className="hover:text-amber">Dealer Login</Link><Link to="/customer" className="hover:text-amber">Customer Login</Link><Link to="/auth" className="hover:text-amber">Staff Login</Link></>}
           </span>
         </div>
       </div>

@@ -3,8 +3,8 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { ShieldCheck } from "lucide-react";
 import { PageHero } from "@/components/site/PageHero";
 import { EnquiryForm } from "@/components/site/EnquiryForm";
-import { FinancialSection } from "@/components/site/FinancialSection";
-import { milestonesQuery, publicFinancialQuery } from "@/lib/catalog";
+import { FinancialPresentation, DividendPresentation, PeerPresentation, OwnershipPresentation, SlideLibrary } from "@/components/site/PresentationSections";
+import { milestonesQuery, presentationQuery } from "@/lib/catalog";
 
 export const Route = createFileRoute("/investors")({
   head: () => ({
@@ -17,7 +17,7 @@ export const Route = createFileRoute("/investors")({
       { name: "twitter:card", content: "summary" },
     ],
   }),
-  loader: ({ context }) => Promise.all([context.queryClient.ensureQueryData(milestonesQuery()),context.queryClient.ensureQueryData(publicFinancialQuery())]),
+  loader: ({ context }) => Promise.all([context.queryClient.ensureQueryData(milestonesQuery()),context.queryClient.ensureQueryData(presentationQuery())]),
   component: Investors,
 });
 
@@ -26,7 +26,7 @@ function Investors() {
   return (
     <>
       <PageHero eyebrow="Investor relations" title="Asian Lubricants · Investor relations" intro="Corporate milestones and growth plans, including expansion into transformer oil and bitumen." />
-      <FinancialSection/>
+      <FinancialPresentation detailed/><OwnershipPresentation/><DividendPresentation detailed/><PeerPresentation/><SlideLibrary groups={["ownership","financials"]} title="Ownership, financials & capital markets"/>
       <section className="mx-auto grid max-w-7xl gap-10 px-6 py-16 lg:grid-cols-2">
         <div>
           <h2 className="text-3xl font-bold uppercase">Registration milestones</h2>
@@ -40,7 +40,7 @@ function Investors() {
           </ul>
           <div className="mt-6 flex gap-3 rounded-xl bg-secondary p-5 text-sm text-muted-foreground">
             <ShieldCheck className="h-5 w-5 shrink-0 text-primary" />
-            Financial reports, presentations and shareholder information are shared only with verified investors after management approval. This page makes no offer of shares or promise of returns.
+            The final presentation is published with management approval. Asian Lubricants is private and not listed. Proposed capital issues and dividends need the relevant approvals. This page makes no offer of shares or promise of returns.
           </div>
         </div>
         <div>

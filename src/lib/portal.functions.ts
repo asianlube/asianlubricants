@@ -17,10 +17,10 @@ export const getDealerPortal = createServerFn({ method: 'GET' }).middleware([req
     context.supabase.from('dealers').select('*').eq('user_id', context.userId).maybeSingle(),
     context.supabase.from('products').select('id,name,slug,pack_sizes,availability,image_url').eq('is_published', true).is('deleted_at', null).order('name').limit(100),
     context.supabase.from('enquiries').select('id,enquiry_type,message,status,created_at,product:products(name,slug)').eq('user_id', context.userId).order('created_at', { ascending: false }).limit(20),
-    context.supabase.from('announcements').select('id,title,body,audience,published_at').eq('is_published', true).order('published_at', { ascending: false }).limit(6),
+    context.supabase.from('announcements').select('id,title,body,audience,published_at').eq('is_published', true).in('audience', ['all','dealers']).order('published_at', { ascending: false }).limit(6),
   ]);
   for (const result of [application, dealer, products, enquiries, announcements]) if (result.error) throw new Error('Dealer portal could not load');
-  return { application: application.data, dealer: dealer.data, products: products.data, enquiries: enquiries.data, announcements: announcements.data };
+  return { application: application.data, dealer: dealer.data, products: products.data ?? [], enquiries: enquiries.data ?? [], announcements: announcements.data ?? [] };
 });
 
 export const submitDealerApplication = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth])
@@ -38,10 +38,10 @@ export const getCustomerPortal = createServerFn({ method: 'GET' }).middleware([r
     context.supabase.from('customers').select('*').eq('user_id', context.userId).maybeSingle(),
     context.supabase.from('products').select('id,name,slug,pack_sizes,availability,image_url').eq('is_published', true).is('deleted_at', null).order('name').limit(100),
     context.supabase.from('enquiries').select('id,enquiry_type,message,status,created_at,product:products(name,slug)').eq('user_id', context.userId).order('created_at', { ascending: false }).limit(20),
-    context.supabase.from('announcements').select('id,title,body,audience,published_at').eq('is_published', true).order('published_at', { ascending: false }).limit(6),
+    context.supabase.from('announcements').select('id,title,body,audience,published_at').eq('is_published', true).in('audience', ['all','customers']).order('published_at', { ascending: false }).limit(6),
   ]);
   for (const result of [customer, products, enquiries, announcements]) if (result.error) throw new Error('Customer portal could not load');
-  return { customer: customer.data, products: products.data, enquiries: enquiries.data, announcements: announcements.data };
+  return { customer: customer.data, products: products.data ?? [], enquiries: enquiries.data ?? [], announcements: announcements.data ?? [] };
 });
 
 export const saveCustomerRegistration = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth])
@@ -86,7 +86,7 @@ export const submitPortalEnquiry = createServerFn({ method: 'POST' }).middleware
 export const getNotifications = createServerFn({ method: 'GET' }).middleware([requireSupabaseAuth]).handler(async ({ context }) => {
   await requireActive(context);
   const [notifications, preferences] = await Promise.all([
-    context.supabase.from('notifications').select('id,title,body,kind,link,read_at,created_at').order('created_at', { ascending: false }).limit(30),
+    context.supabase.from('notifications').select('id,title,body,kind,link,read_at,created_at').eq('user_id', context.userId).order('created_at', { ascending: false }).limit(30),
     context.supabase.from('notification_preferences').select('enquiry_updates,dealer_updates,announcements').eq('user_id', context.userId).maybeSingle(),
   ]);
   if (notifications.error || preferences.error) throw new Error('Notifications could not load');

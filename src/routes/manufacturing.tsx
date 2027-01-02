@@ -1,3 +1,5 @@
+import { SlideLibrary, ProductionPresentation } from "@/components/site/PresentationSections";
+import { presentationQuery } from "@/lib/catalog";
 import { createFileRoute } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { CheckCircle2 } from "lucide-react";
@@ -17,7 +19,7 @@ export const Route = createFileRoute("/manufacturing")({
       { name: "twitter:card", content: "summary" },
     ],
   }),
-  loader: ({ context }) => Promise.all([context.queryClient.ensureQueryData(statsQuery()),context.queryClient.ensureQueryData(websiteQuery())]),
+  loader: ({ context }) => Promise.all([context.queryClient.ensureQueryData(presentationQuery()),context.queryClient.ensureQueryData(statsQuery()),context.queryClient.ensureQueryData(websiteQuery())]),
   component: Manufacturing,
 });
 
@@ -68,6 +70,7 @@ function Manufacturing() {
           <img src={lab} alt="Quality laboratory" width={1280} height={864} loading="lazy" className="rounded-xl shadow-elegant" />
         </div>
       </section>
+      <ProductionPresentation/><SlideLibrary groups={["financials"]}/>
     </>
   );
 }

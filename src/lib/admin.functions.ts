@@ -45,6 +45,8 @@ export const saveAdmin = createServerFn({method:'POST'}).middleware([requireSupa
  case 'account_controls':{const v=schemas.account_controls.parse(JSON.parse(data.valuesJson));({error}=await db.from('account_controls').upsert({...v,updated_at:new Date().toISOString()},{onConflict:'user_id'}));break;}
  case 'media_assets':{if(!data.id)throw new Error('Upload a file first');const v=schemas.media_assets.parse(JSON.parse(data.valuesJson));({error}=await db.from('media_assets').update(v).eq('id',data.id));break;}
  case 'enquiries':{if(!data.id)throw new Error('Enquiries cannot be created here');const v=schemas.enquiries.parse(JSON.parse(data.valuesJson));({error}=await db.from('enquiries').update(v).eq('id',data.id));break;}
+ case 'dealer_applications':{if(!data.id)throw new Error('Applications must be submitted through the dealer portal');const v=schemas.dealer_applications.parse(JSON.parse(data.valuesJson));({error}=await db.from('dealer_applications').update(v).eq('id',data.id));break;}
+ case 'announcements':{const v=schemas.announcements.parse(JSON.parse(data.valuesJson));({error}=data.id?await db.from('announcements').update(v).eq('id',data.id):await db.from('announcements').insert({...v,created_by:context.userId}));break;}
  case 'user_roles':{const v=schemas.user_roles.parse(JSON.parse(data.valuesJson));({error}=await db.from('user_roles').insert(v));break;}
  default:throw new Error('Read-only records');
  }
@@ -56,7 +58,7 @@ export const removeAdmin = createServerFn({method:'POST'}).middleware([requireSu
 .handler(async ({context,data})=>{
  const access=await context.supabase.rpc('can_access_module',{_user_id:context.userId,_module:data.module,_write:true});
  if(access.error || !access.data)throw new Error('Access denied');
- if(['product_prices','enquiries','profiles','audit_logs','financial_reports','account_controls','media_assets'].includes(data.module))throw new Error('Permanent records cannot be deleted');
+ if(['product_prices','enquiries','profiles','audit_logs','financial_reports','account_controls','media_assets','dealer_applications','customers','announcements'].includes(data.module))throw new Error('Permanent records cannot be deleted');
  const result=data.module==='products'?await context.supabase.from('products').update({deleted_at:new Date().toISOString(),is_published:false}).eq('id',data.id):await context.supabase.from(data.module).delete().eq('id',data.id).select('id');
  if(result.error)throw new Error('Record could not be removed');
  return {saved:true};

@@ -1,3 +1,5 @@
+import { SlideLibrary } from "@/components/site/PresentationSections";
+import { presentationQuery } from "@/lib/catalog";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { Search } from "lucide-react";
@@ -21,7 +23,7 @@ export const Route = createFileRoute("/products/")({
     ],
   }),
   loader: ({ context }) =>
-    Promise.all([context.queryClient.ensureQueryData(productsQuery()), context.queryClient.ensureQueryData(categoriesQuery())]),
+    Promise.all([context.queryClient.ensureQueryData(presentationQuery()),context.queryClient.ensureQueryData(productsQuery()), context.queryClient.ensureQueryData(categoriesQuery())]),
   component: Products,
 });
 
@@ -71,6 +73,7 @@ function Products() {
         </div>
         {list.length === 0 && <p className="py-16 text-center text-muted-foreground">No products match your search.</p>}
       </div>
+      <SlideLibrary groups={["products"]}/>
     </>
   );
 }
